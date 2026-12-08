@@ -1208,6 +1208,7 @@ html.game-locked #journey-progress{visibility:hidden}
           return;
         }
         surpriseOpened = true;
+        window.fadeBirthdaySoundtrack?.();
         giftBoxBtn?.classList.add('is-open');
         if (openSurpriseBtn) {
           openSurpriseBtn.textContent = 'Surprise Unlocked ✨';
@@ -1514,38 +1515,48 @@ html.game-locked #journey-progress{visibility:hidden}
       <button id="continue-paths">See what happened next ♥</button>
     </div>
   </section>
-  <!-- Preload Spotify's official iframe API; playback is requested from the journey click. -->
-  <div id="birthday-music-host" style="position:fixed;bottom:12px;right:12px;width: min(340px, calc(100vw - 24px));z-index:70;transform:translateX(150vw);" aria-hidden="true">
-    <div id="birthday-music-embed"></div>
+  <!-- SoundCloud soundtrack: preloaded during the opening game -->
+  <div id="birthday-music-host" hidden style="position:fixed;bottom:58px;right:12px;width:min(340px,calc(100vw - 24px));z-index:70">
+    <iframe id="birthday-music-embed" title="Our song on SoundCloud" width="100%" height="166" scrolling="no" frameborder="no" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Felliotjamesreay%2Fi-think-they-call-this-love&amp;auto_play=false&amp;show_comments=false&amp;show_reposts=false&amp;show_teaser=false&amp;visual=false&amp;color=%235a1e2b"></iframe>
   </div>
   <button id="birthday-music-toggle" type="button" hidden style="position:fixed;bottom:16px;right:16px;z-index:71;background:#5a1e2b;color:#fff7f2;border-radius:999px;padding:10px 16px;font-size:13px;box-shadow:0 4px 18px #5a1e2b33">♫ Play our song</button>
 <script>
 (function(){
   const host=document.getElementById('birthday-music-host');
   const toggle=document.getElementById('birthday-music-toggle');
-  let controller=null, requested=false, ready=false, playing=false;
-  function showFallback(){if(requested&&!playing){toggle.hidden=false;toggle.textContent='♫ Play our song';}}
-  window.onSpotifyIframeApiReady=function(api){
-    api.createController(document.getElementById('birthday-music-embed'),{uri:'spotify:track:14mT8BCOXiUUcGlb7KujkT',width:'100%',height:152},function(c){
-      controller=c;
-      c.addListener('ready',function(){ready=true;if(requested){c.play();setTimeout(showFallback,2500);}});
-      c.addListener('playback_update',function(e){playing=!e.data.isPaused&&!e.data.isBuffering;if(playing){toggle.hidden=true;host.style.transform='translateX(150vw)';host.setAttribute('aria-hidden','true');}else if(requested){showFallback();}});
-    });
+  let widget,ready=false,requested=false,playing=false,fading=false,finished=false,fadeTimer;
+  const volume=45;
+  function label(){toggle.hidden=!requested;toggle.textContent=playing?'Ⅱ Pause music':'♫ Play our song';}
+  function play(){if(!ready||finished||fading)return;widget.setVolume(volume);widget.play();}
+  window.startBirthdaySoundtrack=function(){requested=true;label();if(!playing)play();};
+  window.fadeBirthdaySoundtrack=function(){
+    if(!ready||!playing||fading||finished)return;
+    fading=true;const start=performance.now();
+    clearInterval(fadeTimer);
+    fadeTimer=setInterval(()=>{
+      const fraction=Math.min(1,(performance.now()-start)/15000);
+      widget.setVolume(Math.round(volume*(1-fraction)));
+      if(fraction>=1){clearInterval(fadeTimer);finished=true;fading=false;widget.pause();playing=false;label();}
+    },250);
   };
-  window.startBirthdaySoundtrack=function(){
-    requested=true;
-    if(controller&&ready)controller.play();
-    setTimeout(showFallback,3000);
-  };
-  toggle.addEventListener('click',function(){
-    if(controller){controller.play();host.style.transform='none';host.setAttribute('aria-hidden','false');}
-    else {window.open('https://open.spotify.com/track/14mT8BCOXiUUcGlb7KujkT','_blank','noopener');}
+  toggle.addEventListener('click',()=>{
+    if(!ready){host.hidden=false;return;}
+    if(playing){clearInterval(fadeTimer);fading=false;widget.pause();}
+    else{finished=false;widget.setVolume(volume);widget.play();host.hidden=false;}
   });
-  const spotifyApi=document.createElement('script');
-  spotifyApi.src='https://open.spotify.com/embed/iframe-api/v1';
-  spotifyApi.async=true;
-  spotifyApi.onerror=showFallback;
-  document.head.appendChild(spotifyApi);
+  const api=document.createElement('script');
+  api.src='https://w.soundcloud.com/player/api.js';
+  api.onload=()=>{
+    widget=SC.Widget(document.getElementById('birthday-music-embed'));
+    const E=SC.Widget.Events;
+    widget.bind(E.READY,()=>{ready=true;widget.setVolume(volume);if(requested)play();});
+    widget.bind(E.PLAY,()=>{playing=true;host.hidden=true;label();});
+    widget.bind(E.PAUSE,()=>{playing=false;label();});
+    widget.bind(E.FINISH,()=>{playing=false;if(!finished&&!fading&&requested){widget.seekTo(0);play();}else label();});
+    widget.bind(E.ERROR,()=>{host.hidden=false;label();});
+  };
+  api.onerror=()=>{if(requested)host.hidden=false;};
+  document.head.appendChild(api);
   const envelope=document.getElementById('cinematic-envelope');
   const trigger=document.getElementById('envelope-trigger');
   const openBtn=document.getElementById('open-letter-intro');
