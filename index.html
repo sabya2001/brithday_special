@@ -338,6 +338,38 @@
         transform: none;
       }
     }
+  
+/* Immersive chapter upgrades */
+#cinematic-envelope{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 50% 30%,#fffaf5,#f2d9d4 65%,#5a1e2b);transition:opacity .85s ease,visibility .85s ease}
+#cinematic-envelope.is-dismissed{opacity:0;visibility:hidden;pointer-events:none}
+.envelope-wrap{width:min(420px,92vw);text-align:center}
+.envelope{position:relative;width:min(330px,82vw);height:215px;margin:24px auto 28px;filter:drop-shadow(0 18px 28px #5a1e2b30);cursor:pointer}
+.envelope-base{position:absolute;inset:0;background:#f4d6ce;border-radius:12px;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+.envelope-flap{position:absolute;inset:0;background:linear-gradient(145deg,#a85e6b,#5a1e2b);clip-path:polygon(0 0,100% 0,50% 63%);transform-origin:top;transition:transform .8s ease;z-index:2}
+.envelope-pocket{position:absolute;inset:0;background:#e9bcb2;clip-path:polygon(0 100%,0 0,50% 58%,100% 0,100% 100%);z-index:3}
+.envelope-seal{position:absolute;z-index:4;left:50%;top:48%;transform:translate(-50%,-50%);width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:#f7e5c5;color:#5a1e2b;font-size:26px;border:2px solid #c99b66;box-shadow:0 5px 16px #5a1e2b30}
+#cinematic-envelope.opening .envelope-flap{transform:rotateX(180deg)}
+.envelope-note{font-family:'Caveat',cursive;font-size:1.55rem;color:#5a1e2b}
+#journey-progress{position:fixed;top:0;left:0;width:100%;height:4px;background:#b76e7920;z-index:90}
+#journey-progress-fill{height:100%;width:0;background:linear-gradient(90deg,#b76e79,#e8c4a0);transition:width .12s linear}
+.polaroid{transform-style:preserve-3d}
+.polaroid .memory-back{display:none;margin-top:12px;padding:12px;border-radius:5px;background:#fff7f2;border:1px dashed #d9a79b;font-family:'Caveat',cursive;font-size:1.3rem;color:#5a1e2b}
+.polaroid.is-turned .memory-back{display:block}
+.polaroid.is-turned .memory-front{display:none}
+.memory-turn-btn{display:block;margin:10px auto 0;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#7a2b3b;background:#f6e4de;padding:6px 10px;border-radius:20px}
+#paths-cinematic{position:fixed;inset:0;z-index:800;background:radial-gradient(circle,#5a1e2b 0%,#2d1119 72%);color:#fff7f2;display:grid;place-items:center;text-align:center;padding:28px;opacity:0;visibility:hidden;transition:opacity .7s,visibility .7s}
+#paths-cinematic.is-active{opacity:1;visibility:visible}
+#paths-cinematic h2{font-family:'Cormorant Garamond',serif;font-size:clamp(2.5rem,8vw,5rem);font-style:italic;line-height:1.05}
+#paths-cinematic p{font-family:'Caveat',cursive;font-size:1.7rem;color:#e8c4a0;margin:14px 0 24px}
+#paths-cinematic button{border:1px solid #e8c4a0;border-radius:999px;padding:12px 24px;background:#f8e6df;color:#5a1e2b}
+#spotify-memory{position:fixed;right:14px;bottom:14px;z-index:70;width:min(330px,calc(100vw - 28px));border:1px solid #d9a79b;border-radius:14px;background:#fffaf5eF;box-shadow:0 10px 30px #5a1e2b20;padding:10px}
+#spotify-memory summary{cursor:pointer;color:#5a1e2b;font-size:12px;font-weight:600;letter-spacing:.06em}
+#spotify-memory iframe{display:block;width:100%;height:80px;border:0;border-radius:10px;margin-top:8px}
+.future-promise{display:none;margin-top:18px;padding:16px;border-radius:14px;background:linear-gradient(135deg,#f8e6df,#fffaf5);border:1px dashed #b76e79;font-family:'Caveat',cursive;font-size:1.45rem;color:#5a1e2b}
+.future-promise.is-revealed{display:block;animation:modalPop .5s ease}
+@media(max-width:640px){#spotify-memory{right:10px;bottom:10px} .envelope{height:185px}}
+@media(prefers-reduced-motion:reduce){#cinematic-envelope,#paths-cinematic,.envelope-flap{transition:none}}
+
   </style>
 </head>
 <body class="font-sans antialiased selection:bg-rosegold/25 selection:text-burgundy">
@@ -1526,5 +1558,49 @@
       });
     });
   </script>
+
+  <!-- Cinematic letter opening: tap to begin the birthday story -->
+  <section id="cinematic-envelope" aria-label="Birthday letter opening">
+    <div class="envelope-wrap">
+      <p class="text-xs uppercase tracking-[.25em] text-burgundy">A letter for Disha</p>
+      <div class="envelope" id="envelope-trigger" role="button" tabindex="0" aria-label="Open birthday letter">
+        <div class="envelope-base"></div><div class="envelope-flap"></div><div class="envelope-pocket"></div>
+        <div class="envelope-seal">♥</div>
+      </div>
+      <p class="font-serif italic text-3xl text-burgundy">A little story. A lot of love.</p>
+      <p class="envelope-note mt-2">Tap the seal to begin…</p>
+      <button id="open-letter-intro" class="mt-5 rounded-full bg-burgundy text-cream px-7 py-3 shadow-lg">Open your birthday letter ✨</button>
+    </div>
+  </section>
+  <div id="journey-progress" aria-hidden="true"><div id="journey-progress-fill"></div></div>
+  <section id="paths-cinematic" aria-label="Our paths coming together">
+    <div>
+      <span class="text-xs uppercase tracking-[.3em] text-rosegoldLight">The turning point</span>
+      <h2>And then,<br>everything changed…</h2>
+      <p>Two separate stories. One beautiful beginning.</p>
+      <button id="continue-paths">See what happened next ♥</button>
+    </div>
+  </section>
+  <!-- Optional soundtrack. Spotify player is user-initiated; no autoplay. -->
+  <details id="spotify-memory">
+    <summary>♫ Our soundtrack · Tap to play</summary>
+    <iframe title="Birthday soundtrack on Spotify" src="https://open.spotify.com/embed/track/14mT8BCOXiUUcGlb7KujkT?utm_source=generator" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+    <a class="block text-xs text-burgundy underline mt-2" href="https://open.spotify.com/track/14mT8BCOXiUUcGlb7KujkT?si=6ivOlS5kQ7KSskE4vuASvg&utm_source=copy-link&sci=spotify%3Acard-config%3A0xZGy3tiZx5SeVeFZpTETs" target="_blank" rel="noopener">Open in Spotify</a>
+  </details>
+
+<script>
+(function(){
+  const envelope=document.getElementById('cinematic-envelope');
+  const trigger=document.getElementById('envelope-trigger');
+  const openBtn=document.getElementById('open-letter-intro');
+  let opened=false;
+  function openStory(){if(opened)return;opened=true;envelope.classList.add('opening');setTimeout(()=>{envelope.classList.add('is-dismissed');document.body.style.overflow='';const subtitle=document.querySelector('#hero p.text-base');if(subtitle){const full=subtitle.textContent.trim();subtitle.textContent='';let i=0;const type=()=>{if(i<full.length){subtitle.textContent+=full.charAt(i++);setTimeout(type,24)}};setTimeout(type,450)}},650)}
+  trigger?.addEventListener('click',openStory);trigger?.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openStory()}});openBtn?.addEventListener('click',openStory);
+  const fill=document.getElementById('journey-progress-fill');function progress(){const max=document.documentElement.scrollHeight-innerHeight;fill.style.width=(max>0?Math.min(100,scrollY/max*100):0)+'%'}window.addEventListener('scroll',progress,{passive:true});progress();
+  document.querySelectorAll('.polaroid').forEach(card=>{const caption=card.querySelector('p');const front=document.createElement('div');front.className='memory-front';while(card.children.length){const child=card.children[0];if(child.classList.contains('polaroid-tape')||child.tagName==='SPAN'){front.appendChild(child)}else if(child.tagName==='DIV'||child.tagName==='H3'||child.tagName==='P'){front.appendChild(child)}else break;}card.prepend(front);const back=document.createElement('div');back.className='memory-back';back.textContent=caption?caption.textContent.trim()+' — and I’d choose this memory again, every time.':'A little moment, forever kept close.';card.appendChild(back);const btn=document.createElement('button');btn.type='button';btn.className='memory-turn-btn';btn.textContent='↻ Turn this memory over';btn.addEventListener('click',e=>{e.stopPropagation();card.classList.toggle('is-turned');btn.textContent=card.classList.contains('is-turned')?'↻ Back to the photo':'↻ Turn this memory over'});card.appendChild(btn)});
+  const cinematic=document.getElementById('paths-cinematic');const junction=document.getElementById('heart-junction-btn');let shown=false;if(junction&&'IntersectionObserver'in window){const obs=new IntersectionObserver(entries=>{if(entries[0].isIntersecting&&!shown){shown=true;cinematic.classList.add('is-active');document.body.style.overflow='hidden';obs.disconnect()}},{threshold:.65});obs.observe(junction)}document.getElementById('continue-paths')?.addEventListener('click',()=>{cinematic.classList.remove('is-active');document.body.style.overflow='';junction?.scrollIntoView({behavior:'smooth',block:'center'})});
+  const modal=document.getElementById('love-letter-modal');if(modal){const content=modal.querySelector('.animate-modal-pop')||modal.firstElementChild;if(content&&!content.querySelector('.future-promise')){const btn=document.createElement('button');btn.type='button';btn.className='mt-5 rounded-full border border-rosegold bg-blush text-burgundy px-5 py-2 text-sm';btn.textContent='P.S. One more little promise…';const promise=document.createElement('div');promise.className='future-promise';promise.textContent='No matter how many birthdays pass, I’ll keep finding new ways to make you feel loved, chosen, and celebrated. Our next chapter is going to be even more beautiful. ♥';btn.addEventListener('click',()=>{promise.classList.toggle('is-revealed');btn.textContent=promise.classList.contains('is-revealed')?'Promise unlocked ♥':'P.S. One more little promise…'});content.appendChild(btn);content.appendChild(promise)}}
+})();
+</script>
 </body>
 </html>
