@@ -502,144 +502,57 @@
     <!--
       =========================================================================
       HOW TO CUSTOMIZE PHOTOS & CAPTIONS:
-      1. Place your photos in the same folder as index.html.
-      2. Replace each <img src="https://..."> with your filename, e.g. src="childhood1.jpg".
+      1. Photos are stored in images/disha, images/mine and images/together.
+      2. Update the relative image paths when replacing photos.
       3. Edit the badge (age/date), <h3> title, and <p> caption.
       =========================================================================
     -->
 
-    <!-- Childhood Milestone 1 (Left) -->
-    <div class="flex justify-center sm:justify-start sm:pl-4 reveal">
-      <article class="polaroid w-[82%] max-w-[300px] sm:w-[46%] p-3 pb-5 -rotate-2 hover:rotate-0">
-        <div class="polaroid-tape"></div>
-        <span class="absolute -top-3 -right-2 z-20 px-3 py-1 rounded-full bg-burgundy text-cream text-xs font-medium shadow">
-          Age 0
-        </span>
-        <div class="aspect-square w-full overflow-hidden rounded-sm bg-blush">
-          <img
-            src="https://photos.google.com/u/1/photo/AF1QipPhgKhiwVAersW8vbmt7aIJjsPqp92aO6nFN6DP"
-            onerror="this.src='https://placehold.co/600x600/F6E4DE/5A1E2B?text=Baby+Photo'"
-            alt="Baby photo"
-            class="w-full h-full object-cover"
-          />
-        </div>
-        <h3 class="font-serif text-2xl font-semibold text-burgundy mt-3.5 leading-tight">
-          Where It All Began
-        </h3>
-        <p class="font-hand text-xl text-charcoal/90 mt-1 leading-snug">
-          The tiniest smile that would one day change my whole world.
-        </p>
-      </article>
-    </div>
-
-    <!-- Curved Dashed Trail Connector (Left -> Right) -->
-    <div class="trail-connector h-20 sm:h-28 reveal" data-path="26>74" data-mobile-path="50>50" data-style="childhood"></div>
-
-    <!-- Childhood Milestone 2 (Right) -->
-    <div class="flex justify-center sm:justify-end sm:pr-4 reveal">
-      <article class="polaroid w-[82%] max-w-[300px] sm:w-[46%] p-3 pb-5 rotate-2 hover:rotate-0">
-        <div class="polaroid-tape"></div>
-        <span class="absolute -top-3 -right-2 z-20 px-3 py-1 rounded-full bg-burgundy text-cream text-xs font-medium shadow">
-          Age 5
-        </span>
-        <div class="aspect-square w-full overflow-hidden rounded-sm bg-blush">
-          <img
-            src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=600&q=80"
-            onerror="this.src='https://placehold.co/600x600/F6E4DE/5A1E2B?text=First+Day+of+School'"
-            alt="First day of school"
-            class="w-full h-full object-cover"
-          />
-        </div>
-        <h3 class="font-serif text-2xl font-semibold text-burgundy mt-3.5 leading-tight">
-          First Day of School
-        </h3>
-        <p class="font-hand text-xl text-charcoal/90 mt-1 leading-snug">
-          Oversized backpack, curious eyes, and the bravest little heart.
-        </p>
-      </article>
-    </div>
-
-    <!-- Curved Dashed Trail Connector (Right -> Left) -->
-    <div class="trail-connector h-20 sm:h-28 reveal" data-path="74>26" data-mobile-path="50>50" data-style="childhood"></div>
-
-    <!-- Childhood Milestone 3 (Left) -->
-    <div class="flex justify-center sm:justify-start sm:pl-4 reveal">
-      <article class="polaroid w-[82%] max-w-[300px] sm:w-[46%] p-3 pb-5 -rotate-1 hover:rotate-0">
-        <div class="polaroid-tape"></div>
-        <span class="absolute -top-3 -right-2 z-20 px-3 py-1 rounded-full bg-burgundy text-cream text-xs font-medium shadow">
-          Age 10
-        </span>
-        <div class="aspect-square w-full overflow-hidden rounded-sm bg-blush">
-          <img
-            src="https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?auto=format&fit=crop&w=600&q=80"
-            onerror="this.src='https://placehold.co/600x600/F6E4DE/5A1E2B?text=Golden+Summers'"
-            alt="Childhood summers"
-            class="w-full h-full object-cover"
-          />
-        </div>
-        <h3 class="font-serif text-2xl font-semibold text-burgundy mt-3.5 leading-tight">
-          Endless Golden Summers
-        </h3>
-        <p class="font-hand text-xl text-charcoal/90 mt-1 leading-snug">
-          Ice cream afternoons, big laughs, and zero worries in sight.
-        </p>
-      </article>
-    </div>
-
-    <!-- Curved Dashed Trail Connector (Left -> Right) -->
-    <div class="trail-connector h-20 sm:h-28 reveal" data-path="26>74" data-mobile-path="50>50" data-style="childhood"></div>
-
-    <!-- Childhood Milestone 4 (Right) -->
-    <div class="flex justify-center sm:justify-end sm:pr-4 reveal">
-      <article class="polaroid w-[82%] max-w-[300px] sm:w-[46%] p-3 pb-5 rotate-2 hover:rotate-0">
-        <div class="polaroid-tape"></div>
-        <span class="absolute -top-3 -right-2 z-20 px-3 py-1 rounded-full bg-burgundy text-cream text-xs font-medium shadow">
-          Age 16
-        </span>
-        <div class="aspect-square w-full overflow-hidden rounded-sm bg-blush">
-          <img
-            src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=600&q=80"
-            onerror="this.src='https://placehold.co/600x600/F6E4DE/5A1E2B?text=Dreamer+Years'"
-            alt="Teenage memories"
-            class="w-full h-full object-cover"
-          />
-        </div>
-        <h3 class="font-serif text-2xl font-semibold text-burgundy mt-3.5 leading-tight">
-          The Dreamer Years
-        </h3>
-        <p class="font-hand text-xl text-charcoal/90 mt-1 leading-snug">
-          Late-night playlists, big dreams, and that unforgettable laugh.
-        </p>
-      </article>
-    </div>
-
-    <!-- Curved Dashed Trail Connector (Right -> Center) -->
-    <div class="trail-connector h-20 sm:h-28 reveal" data-path="74>50" data-mobile-path="50>50" data-style="childhood"></div>
-
-    <!-- Childhood Milestone 5 (Center - Graduation / Growing Up) -->
-    <div class="flex justify-center reveal">
-      <article class="polaroid w-[82%] max-w-[310px] sm:w-[50%] p-3 pb-5 -rotate-1 hover:rotate-0">
-        <div class="polaroid-tape"></div>
-        <span class="absolute -top-3 -right-2 z-20 px-3 py-1 rounded-full bg-burgundy text-cream text-xs font-medium shadow">
-          Age 21
-        </span>
-        <div class="aspect-square w-full overflow-hidden rounded-sm bg-blush">
-          <img
-            src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=600&q=80"
-            onerror="this.src='https://placehold.co/600x600/F6E4DE/5A1E2B?text=Graduation+Day'"
-            alt="Graduation day"
-            class="w-full h-full object-cover"
-          />
-        </div>
-        <h3 class="font-serif text-2xl font-semibold text-burgundy mt-3.5 leading-tight">
-          Ready for the World
-        </h3>
-        <p class="font-hand text-xl text-charcoal/90 mt-1 leading-snug">
-          Stepping into a brand new chapter—not knowing what was right around the corner.
-        </p>
-      </article>
-    </div>
-
+<div class="flex justify-center sm:justify-start sm:pl-4 reveal">
+<article class="polaroid w-[82%] max-w-[320px] sm:w-[46%] p-3 pb-5 -rotate-2 hover:rotate-0">
+<div class="polaroid-tape"></div><span class="absolute -top-3 -right-2 z-20 px-3 py-1 rounded-full bg-burgundy text-cream text-xs font-medium shadow">Baby years</span>
+<div class="aspect-[4/5] w-full overflow-hidden rounded-sm bg-blush"><img src="images/disha/01-baby.jpg" alt="Where It All Began" loading="lazy" decoding="async" class="w-full h-full object-contain" /></div>
+<h3 class="font-serif text-2xl font-semibold text-burgundy mt-3.5 leading-tight">Where It All Began</h3><p class="font-hand text-xl text-charcoal/90 mt-1 leading-snug">The tiniest smile that would one day change my whole world.</p></article></div>
+<div class="trail-connector h-20 sm:h-28 reveal" data-path="26>74" data-mobile-path="50>50" data-style="childhood"></div><div class="flex justify-center sm:justify-end sm:pr-4 reveal">
+<article class="polaroid w-[82%] max-w-[320px] sm:w-[46%] p-3 pb-5 rotate-2 hover:rotate-0">
+<div class="polaroid-tape"></div><span class="absolute -top-3 -right-2 z-20 px-3 py-1 rounded-full bg-burgundy text-cream text-xs font-medium shadow">Early childhood</span>
+<div class="aspect-[4/5] w-full overflow-hidden rounded-sm bg-blush"><img src="images/disha/02-childhood.jpg" alt="Little You" loading="lazy" decoding="async" class="w-full h-full object-contain" /></div>
+<h3 class="font-serif text-2xl font-semibold text-burgundy mt-3.5 leading-tight">Little You</h3><p class="font-hand text-xl text-charcoal/90 mt-1 leading-snug">Those curious eyes and that precious little face.</p></article></div>
+<div class="trail-connector h-20 sm:h-28 reveal" data-path="74>26" data-mobile-path="50>50" data-style="childhood"></div><div class="flex justify-center sm:justify-start sm:pl-4 reveal">
+<article class="polaroid w-[82%] max-w-[320px] sm:w-[46%] p-3 pb-5 -rotate-2 hover:rotate-0">
+<div class="polaroid-tape"></div><span class="absolute -top-3 -right-2 z-20 px-3 py-1 rounded-full bg-burgundy text-cream text-xs font-medium shadow">Childhood</span>
+<div class="aspect-[4/5] w-full overflow-hidden rounded-sm bg-blush"><img src="images/disha/03-tea-garden.jpg" alt="Little Explorer" loading="lazy" decoding="async" class="w-full h-full object-contain" /></div>
+<h3 class="font-serif text-2xl font-semibold text-burgundy mt-3.5 leading-tight">Little Explorer</h3><p class="font-hand text-xl text-charcoal/90 mt-1 leading-snug">A little adventurer surrounded by endless green.</p></article></div>
+<div class="trail-connector h-20 sm:h-28 reveal" data-path="26>74" data-mobile-path="50>50" data-style="childhood"></div><div class="flex justify-center sm:justify-end sm:pr-4 reveal">
+<article class="polaroid w-[82%] max-w-[320px] sm:w-[46%] p-3 pb-5 rotate-2 hover:rotate-0">
+<div class="polaroid-tape"></div><span class="absolute -top-3 -right-2 z-20 px-3 py-1 rounded-full bg-burgundy text-cream text-xs font-medium shadow">Growing up</span>
+<div class="aspect-[4/5] w-full overflow-hidden rounded-sm bg-blush"><img src="images/disha/04-taj-mahal.jpg" alt="A Little Wonder" loading="lazy" decoding="async" class="w-full h-full object-contain" /></div>
+<h3 class="font-serif text-2xl font-semibold text-burgundy mt-3.5 leading-tight">A Little Wonder</h3><p class="font-hand text-xl text-charcoal/90 mt-1 leading-snug">Even beside a wonder of the world, you steal the picture.</p></article></div>
+<div class="trail-connector h-20 sm:h-28 reveal" data-path="74>26" data-mobile-path="50>50" data-style="childhood"></div><div class="flex justify-center sm:justify-start sm:pl-4 reveal">
+<article class="polaroid w-[82%] max-w-[320px] sm:w-[46%] p-3 pb-5 -rotate-2 hover:rotate-0">
+<div class="polaroid-tape"></div><span class="absolute -top-3 -right-2 z-20 px-3 py-1 rounded-full bg-burgundy text-cream text-xs font-medium shadow">Teen years</span>
+<div class="aspect-[4/5] w-full overflow-hidden rounded-sm bg-blush"><img src="images/disha/05-playful-selfie.jpg" alt="Your Playful Side" loading="lazy" decoding="async" class="w-full h-full object-contain" /></div>
+<h3 class="font-serif text-2xl font-semibold text-burgundy mt-3.5 leading-tight">Your Playful Side</h3><p class="font-hand text-xl text-charcoal/90 mt-1 leading-snug">A little silliness, a little sparkle, and a smile worth keeping.</p></article></div>
+<div class="trail-connector h-20 sm:h-28 reveal" data-path="26>74" data-mobile-path="50>50" data-style="childhood"></div><div class="flex justify-center sm:justify-end sm:pr-4 reveal">
+<article class="polaroid w-[82%] max-w-[320px] sm:w-[46%] p-3 pb-5 rotate-2 hover:rotate-0">
+<div class="polaroid-tape"></div><span class="absolute -top-3 -right-2 z-20 px-3 py-1 rounded-full bg-burgundy text-cream text-xs font-medium shadow">Young adulthood</span>
+<div class="aspect-[4/5] w-full overflow-hidden rounded-sm bg-blush"><img src="images/disha/06-orange-saree.jpg" alt="Blooming Beautifully" loading="lazy" decoding="async" class="w-full h-full object-contain" /></div>
+<h3 class="font-serif text-2xl font-semibold text-burgundy mt-3.5 leading-tight">Blooming Beautifully</h3><p class="font-hand text-xl text-charcoal/90 mt-1 leading-snug">Every chapter brought another beautiful version of you.</p></article></div>
+<div class="trail-connector h-20 sm:h-28 reveal" data-path="74>26" data-mobile-path="50>50" data-style="childhood"></div><div class="flex justify-center sm:justify-start sm:pl-4 reveal">
+<article class="polaroid w-[82%] max-w-[320px] sm:w-[46%] p-3 pb-5 -rotate-2 hover:rotate-0">
+<div class="polaroid-tape"></div><span class="absolute -top-3 -right-2 z-20 px-3 py-1 rounded-full bg-burgundy text-cream text-xs font-medium shadow">Young adulthood</span>
+<div class="aspect-[4/5] w-full overflow-hidden rounded-sm bg-blush"><img src="images/disha/07-magenta-saree.jpg" alt="That Beautiful Laugh" loading="lazy" decoding="async" class="w-full h-full object-contain" /></div>
+<h3 class="font-serif text-2xl font-semibold text-burgundy mt-3.5 leading-tight">That Beautiful Laugh</h3><p class="font-hand text-xl text-charcoal/90 mt-1 leading-snug">May life always give you reasons to laugh like this.</p></article></div>
+<div class="trail-connector h-20 sm:h-28 reveal" data-path="26>74" data-mobile-path="50>50" data-style="childhood"></div><div class="flex justify-center sm:justify-end sm:pr-4 reveal">
+<article class="polaroid w-[82%] max-w-[320px] sm:w-[46%] p-3 pb-5 rotate-2 hover:rotate-0">
+<div class="polaroid-tape"></div><span class="absolute -top-3 -right-2 z-20 px-3 py-1 rounded-full bg-burgundy text-cream text-xs font-medium shadow">Young adulthood</span>
+<div class="aspect-[4/5] w-full overflow-hidden rounded-sm bg-blush"><img src="images/disha/08-white-saree.jpg" alt="Simply You" loading="lazy" decoding="async" class="w-full h-full object-contain" /></div>
+<h3 class="font-serif text-2xl font-semibold text-burgundy mt-3.5 leading-tight">Simply You</h3><p class="font-hand text-xl text-charcoal/90 mt-1 leading-snug">Grace in the little things, beauty in being yourself.</p></article></div>
+<div class="trail-connector h-20 sm:h-28 reveal" data-path="74>26" data-mobile-path="50>50" data-style="childhood"></div><div class="flex justify-center sm:justify-start sm:pl-4 reveal">
+<article class="polaroid w-[82%] max-w-[320px] sm:w-[46%] p-3 pb-5 -rotate-2 hover:rotate-0">
+<div class="polaroid-tape"></div><span class="absolute -top-3 -right-2 z-20 px-3 py-1 rounded-full bg-burgundy text-cream text-xs font-medium shadow">Young adulthood</span>
+<div class="aspect-[4/5] w-full overflow-hidden rounded-sm bg-blush"><img src="images/disha/09-festive-outing.jpg" alt="A Sky Full of Lights" loading="lazy" decoding="async" class="w-full h-full object-contain" /></div>
+<h3 class="font-serif text-2xl font-semibold text-burgundy mt-3.5 leading-tight">A Sky Full of Lights</h3><p class="font-hand text-xl text-charcoal/90 mt-1 leading-snug">Among all those lights, you still shine the brightest.</p></article></div>
     <!-- =========================================================================
          3. THE "PATHS CROSSING" BRANCH SECTION
          ========================================================================= -->
@@ -667,12 +580,7 @@
         <article class="polaroid p-2 sm:p-3 pb-4 -rotate-2 hover:rotate-0">
           <div class="polaroid-tape"></div>
           <div class="aspect-square w-full overflow-hidden rounded-sm bg-blush">
-            <img
-              src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=500&q=80"
-              onerror="this.src='https://placehold.co/500x500/F6E4DE/5A1E2B?text=Her+Before+Us'"
-              alt="Her before we met"
-              class="w-full h-full object-cover"
-            />
+            <img src="images/disha/10-red-cream-saree.jpg" alt="You, before us" loading="lazy" decoding="async" class="w-full h-full object-contain" />
           </div>
           <h3 class="font-serif text-lg sm:text-2xl font-semibold text-burgundy mt-2.5 leading-tight">
             You, Before Us
@@ -686,12 +594,7 @@
         <article class="polaroid p-2 sm:p-3 pb-4 rotate-2 hover:rotate-0">
           <div class="polaroid-tape"></div>
           <div class="aspect-square w-full overflow-hidden rounded-sm bg-blush">
-            <img
-              src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=500&q=80"
-              onerror="this.src='https://placehold.co/500x500/F6E4DE/5A1E2B?text=Me+Before+Us'"
-              alt="Me before we met"
-              class="w-full h-full object-cover"
-            />
+            <img src="images/mine/01-mountain-trip.jpg" alt="Me, before us" loading="lazy" decoding="async" class="w-full h-full object-contain" />
           </div>
           <h3 class="font-serif text-lg sm:text-2xl font-semibold text-burgundy mt-2.5 leading-tight">
             Me, Before Us
@@ -722,15 +625,10 @@
       <div class="flex justify-center pt-9 reveal">
         <article class="polaroid polaroid-highlight w-[90%] max-w-[380px] p-3.5 pb-6 text-center">
           <span class="inline-block mb-3 px-3.5 py-1 rounded-full bg-burgundy text-cream text-xs uppercase tracking-[0.18em] font-medium">
-            <span class="date-we-met">[Date We Met]</span>
+            <span class="date-we-met">Where our story began</span>
           </span>
           <div class="aspect-[4/3] w-full overflow-hidden rounded-sm bg-blush">
-            <img
-              src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=700&q=80"
-              onerror="this.src='https://placehold.co/700x525/F6E4DE/5A1E2B?text=The+Day+We+Met'"
-              alt="The day our paths crossed"
-              class="w-full h-full object-cover"
-            />
+            <div class="w-full h-full flex items-center justify-center text-burgundy font-serif italic text-5xl" aria-label="Two paths, one heart">♡</div>
           </div>
           <h3 class="font-serif italic text-3xl sm:text-4xl font-semibold text-burgundy mt-4 leading-tight">
             The Day Our Paths Crossed
@@ -744,111 +642,36 @@
       <!-- Shared Relationship Connector -->
       <div class="trail-connector h-20 sm:h-28 reveal" data-path="50>26" data-mobile-path="50>50" data-style="together"></div>
 
-      <!-- Relationship Milestone 1 (Left) -->
-      <div class="flex justify-center sm:justify-start sm:pl-4 reveal">
-        <article class="polaroid w-[82%] max-w-[300px] sm:w-[46%] p-3 pb-5 -rotate-2 hover:rotate-0">
-          <div class="polaroid-tape"></div>
-          <span class="absolute -top-3 -right-2 z-20 px-3 py-1 rounded-full bg-rosegold text-cream text-xs font-medium shadow">
-            First Date
-          </span>
-          <div class="aspect-square w-full overflow-hidden rounded-sm bg-blush">
-            <img
-              src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=600&q=80"
-              onerror="this.src='https://placehold.co/600x600/F6E4DE/5A1E2B?text=First+Coffee+Date'"
-              alt="Our first coffee date"
-              class="w-full h-full object-cover"
-            />
-          </div>
-          <h3 class="font-serif text-2xl font-semibold text-burgundy mt-3.5 leading-tight">
-            Our First Coffee Date
-          </h3>
-          <p class="font-hand text-xl text-charcoal/90 mt-1 leading-snug">
-            The coffee went cold because I couldn't stop talking to you.
-          </p>
-        </article>
-      </div>
-
-      <!-- Shared Relationship Connector -->
-      <div class="trail-connector h-20 sm:h-28 reveal" data-path="26>74" data-mobile-path="50>50" data-style="together"></div>
-
-      <!-- Relationship Milestone 2 (Right) -->
-      <div class="flex justify-center sm:justify-end sm:pr-4 reveal">
-        <article class="polaroid w-[82%] max-w-[300px] sm:w-[46%] p-3 pb-5 rotate-2 hover:rotate-0">
-          <div class="polaroid-tape"></div>
-          <span class="absolute -top-3 -right-2 z-20 px-3 py-1 rounded-full bg-rosegold text-cream text-xs font-medium shadow">
-            First Trip
-          </span>
-          <div class="aspect-square w-full overflow-hidden rounded-sm bg-blush">
-            <img
-              src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80"
-              onerror="this.src='https://placehold.co/600x600/F6E4DE/5A1E2B?text=First+Adventure'"
-              alt="Our first adventure together"
-              class="w-full h-full object-cover"
-            />
-          </div>
-          <h3 class="font-serif text-2xl font-semibold text-burgundy mt-3.5 leading-tight">
-            Our First Adventure
-          </h3>
-          <p class="font-hand text-xl text-charcoal/90 mt-1 leading-snug">
-            Wrong turns, loud singing, and the best company I could ask for.
-          </p>
-        </article>
-      </div>
-
-      <!-- Shared Relationship Connector -->
-      <div class="trail-connector h-20 sm:h-28 reveal" data-path="74>26" data-mobile-path="50>50" data-style="together"></div>
-
-      <!-- Relationship Milestone 3 (Left) -->
-      <div class="flex justify-center sm:justify-start sm:pl-4 reveal">
-        <article class="polaroid w-[82%] max-w-[300px] sm:w-[46%] p-3 pb-5 -rotate-1 hover:rotate-0">
-          <div class="polaroid-tape"></div>
-          <span class="absolute -top-3 -right-2 z-20 px-3 py-1 rounded-full bg-rosegold text-cream text-xs font-medium shadow">
-            Core Memory
-          </span>
-          <div class="aspect-square w-full overflow-hidden rounded-sm bg-blush">
-            <img
-              src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=600&q=80"
-              onerror="this.src='https://placehold.co/600x600/F6E4DE/5A1E2B?text=The+Moment+I+Knew'"
-              alt="The moment I knew"
-              class="w-full h-full object-cover"
-            />
-          </div>
-          <h3 class="font-serif text-2xl font-semibold text-burgundy mt-3.5 leading-tight">
-            The Moment I Knew
-          </h3>
-          <p class="font-hand text-xl text-charcoal/90 mt-1 leading-snug">
-            Somewhere between your laugh and your hand fitting right into mine.
-          </p>
-        </article>
-      </div>
-
-      <!-- Shared Relationship Connector -->
-      <div class="trail-connector h-20 sm:h-28 reveal" data-path="26>50" data-mobile-path="50>50" data-style="together"></div>
-
-      <!-- Relationship Milestone 4 (Center - Present Day) -->
-      <div class="flex justify-center reveal">
-        <article class="polaroid w-[84%] max-w-[320px] sm:w-[52%] p-3 pb-5 rotate-1 hover:rotate-0">
-          <div class="polaroid-tape"></div>
-          <span class="absolute -top-3 -right-2 z-20 px-3 py-1 rounded-full bg-burgundy text-cream text-xs font-medium shadow">
-            Today ✨
-          </span>
-          <div class="aspect-square w-full overflow-hidden rounded-sm bg-blush">
-            <img
-              src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=600&q=80"
-              onerror="this.src='https://placehold.co/600x600/F6E4DE/5A1E2B?text=Us+Today'"
-              alt="Us today"
-              class="w-full h-full object-cover"
-            />
-          </div>
-          <h3 class="font-serif text-2xl font-semibold text-burgundy mt-3.5 leading-tight">
-            Right Here, Right Now
-          </h3>
-          <p class="font-hand text-xl text-charcoal/90 mt-1 leading-snug">
-            Celebrating another trip around the sun with the love of my life.
-          </p>
-        </article>
-      </div>
-
+<div class="flex justify-center sm:justify-start sm:pl-4 reveal">
+<article class="polaroid w-[82%] max-w-[320px] sm:w-[46%] p-3 pb-5 -rotate-2 hover:rotate-0">
+<div class="polaroid-tape"></div><span class="absolute -top-3 -right-2 z-20 px-3 py-1 rounded-full bg-burgundy text-cream text-xs font-medium shadow">First Date</span>
+<div class="aspect-[4/5] w-full overflow-hidden rounded-sm bg-blush"><img src="images/together/01-first-date.jpg" alt="Our First Date" loading="lazy" decoding="async" class="w-full h-full object-contain" /></div>
+<h3 class="font-serif text-2xl font-semibold text-burgundy mt-3.5 leading-tight">Our First Date</h3><p class="font-hand text-xl text-charcoal/90 mt-1 leading-snug">The beginning of something neither of us knew would become so beautiful.</p></article></div>
+<div class="trail-connector h-20 sm:h-28 reveal" data-path="26>74" data-mobile-path="50>50" data-style="together"></div><div class="flex justify-center sm:justify-end sm:pr-4 reveal">
+<article class="polaroid w-[82%] max-w-[320px] sm:w-[46%] p-3 pb-5 rotate-2 hover:rotate-0">
+<div class="polaroid-tape"></div><span class="absolute -top-3 -right-2 z-20 px-3 py-1 rounded-full bg-burgundy text-cream text-xs font-medium shadow">First Trip</span>
+<div class="aspect-[4/5] w-full overflow-hidden rounded-sm bg-blush"><img src="images/together/02-first-trip-boating.jpg" alt="Our First Adventure" loading="lazy" decoding="async" class="w-full h-full object-contain" /></div>
+<h3 class="font-serif text-2xl font-semibold text-burgundy mt-3.5 leading-tight">Our First Adventure</h3><p class="font-hand text-xl text-charcoal/90 mt-1 leading-snug">Our first little adventure on the water, with so many more waiting ahead.</p></article></div>
+<div class="trail-connector h-20 sm:h-28 reveal" data-path="74>26" data-mobile-path="50>50" data-style="together"></div><div class="flex justify-center sm:justify-start sm:pl-4 reveal">
+<article class="polaroid w-[82%] max-w-[320px] sm:w-[46%] p-3 pb-5 -rotate-2 hover:rotate-0">
+<div class="polaroid-tape"></div><span class="absolute -top-3 -right-2 z-20 px-3 py-1 rounded-full bg-burgundy text-cream text-xs font-medium shadow">Twinning</span>
+<div class="aspect-[4/5] w-full overflow-hidden rounded-sm bg-blush"><img src="images/together/03-yellow-outing.jpg" alt="Twinning in Yellow" loading="lazy" decoding="async" class="w-full h-full object-contain" /></div>
+<h3 class="font-serif text-2xl font-semibold text-burgundy mt-3.5 leading-tight">Twinning in Yellow</h3><p class="font-hand text-xl text-charcoal/90 mt-1 leading-snug">Matching outfits, matching vibes, and a little extra sunshine.</p></article></div>
+<div class="trail-connector h-20 sm:h-28 reveal" data-path="26>74" data-mobile-path="50>50" data-style="together"></div><div class="flex justify-center sm:justify-end sm:pr-4 reveal">
+<article class="polaroid w-[82%] max-w-[320px] sm:w-[46%] p-3 pb-5 rotate-2 hover:rotate-0">
+<div class="polaroid-tape"></div><span class="absolute -top-3 -right-2 z-20 px-3 py-1 rounded-full bg-burgundy text-cream text-xs font-medium shadow">Little Moments</span>
+<div class="aspect-[4/5] w-full overflow-hidden rounded-sm bg-blush"><img src="images/together/04-cafe-memory.jpg" alt="Just You & Me" loading="lazy" decoding="async" class="w-full h-full object-contain" /></div>
+<h3 class="font-serif text-2xl font-semibold text-burgundy mt-3.5 leading-tight">Just You & Me</h3><p class="font-hand text-xl text-charcoal/90 mt-1 leading-snug">My favourite view will always be you.</p></article></div>
+<div class="trail-connector h-20 sm:h-28 reveal" data-path="74>26" data-mobile-path="50>50" data-style="together"></div><div class="flex justify-center sm:justify-start sm:pl-4 reveal">
+<article class="polaroid w-[82%] max-w-[320px] sm:w-[46%] p-3 pb-5 -rotate-2 hover:rotate-0">
+<div class="polaroid-tape"></div><span class="absolute -top-3 -right-2 z-20 px-3 py-1 rounded-full bg-burgundy text-cream text-xs font-medium shadow">Second Anniversary</span>
+<div class="aspect-[4/5] w-full overflow-hidden rounded-sm bg-blush"><img src="images/together/05-second-anniversary.jpg" alt="Two Years of Us" loading="lazy" decoding="async" class="w-full h-full object-contain" /></div>
+<h3 class="font-serif text-2xl font-semibold text-burgundy mt-3.5 leading-tight">Two Years of Us</h3><p class="font-hand text-xl text-charcoal/90 mt-1 leading-snug">Two years of memories, laughter, and choosing each other.</p></article></div>
+<div class="trail-connector h-20 sm:h-28 reveal" data-path="26>50" data-mobile-path="50>50" data-style="together"></div><div class="flex justify-center  reveal">
+<article class="polaroid w-[82%] max-w-[320px] sm:w-[46%] p-3 pb-5 -rotate-2 hover:rotate-0">
+<div class="polaroid-tape"></div><span class="absolute -top-3 -right-2 z-20 px-3 py-1 rounded-full bg-burgundy text-cream text-xs font-medium shadow">Today ✨</span>
+<div class="aspect-[4/5] w-full overflow-hidden rounded-sm bg-blush"><img src="images/together/06-latest-outing.jpg" alt="Right Here, Right Now" loading="lazy" decoding="async" class="w-full h-full object-contain" /></div>
+<h3 class="font-serif text-2xl font-semibold text-burgundy mt-3.5 leading-tight">Right Here, Right Now</h3><p class="font-hand text-xl text-charcoal/90 mt-1 leading-snug">Of all our chapters, my favourite is the one we're still writing.</p></article></div>
       <!-- Final Connector Leading to the Grand Finale -->
       <div class="trail-connector h-24 sm:h-28 reveal" data-path="50>50" data-style="together"></div>
     </section>
@@ -1045,7 +868,7 @@
     const BIRTHDAY_CONFIG = {
       herName: 'Disha',
       yourName: 'Peep',
-      dateWeMet: '[Date We Met]', // e.g., 'October 14, 2022'
+      dateWeMet: 'Where our story began', // e.g., 'October 14, 2022'
     };
 
     /**
