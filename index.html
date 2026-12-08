@@ -373,8 +373,34 @@
 @media(prefers-reduced-motion:reduce){#cinematic-envelope,#paths-cinematic,.envelope-flap{transition:none}}
 
   </style>
+
+  <!-- Client-side bcrypt password gate. Hash only; plaintext is never stored. -->
+  <script src="https://cdn.jsdelivr.net/npm/bcryptjs@2.4.3/dist/bcrypt.min.js"></script>
+  <style>
+    #birthday-lock{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 50% 25%,#fffaf5,#f2d9d4 68%,#5a1e2b);color:#5a1e2b}
+    #birthday-lock .lock-card{width:min(420px,100%);padding:34px 26px;border:1px solid #d9a79b;border-radius:24px;background:#fffaf5ed;box-shadow:0 22px 60px #5a1e2b25;text-align:center}
+    #birthday-lock input{width:100%;padding:14px 16px;border:1px solid #d9a79b;border-radius:14px;background:#fff;color:#5a1e2b;text-align:center;font-size:1.2rem;letter-spacing:.35em;outline:none}
+    #birthday-lock input:focus{border-color:#5a1e2b;box-shadow:0 0 0 3px #b76e7928}
+    #birthday-lock button{width:100%;margin-top:14px;padding:13px 18px;border-radius:999px;background:#5a1e2b;color:#fdf8f3;font-weight:600}
+    #birthday-lock-error{min-height:1.4em;margin-top:12px;color:#9b3346;font-size:.9rem}
+  </style>
 </head>
 <body class="font-sans antialiased selection:bg-rosegold/25 selection:text-burgundy">
+  <!-- Password gate: birthday password is checked against a bcrypt hash in browser JS. -->
+  <section id="birthday-lock" aria-label="Private birthday surprise access">
+    <div class="lock-card">
+      <div style="font-size:2.2rem;margin-bottom:8px" aria-hidden="true">♥</div>
+      <p style="font-size:.7rem;letter-spacing:.25em;text-transform:uppercase;color:#b76e79">A little world made just for you</p>
+      <h1 style="font-family:'Cormorant Garamond',Georgia,serif;font-size:2.5rem;font-style:italic;margin:8px 0">Disha, this is yours.</h1>
+      <p style="font-family:'Caveat',cursive;font-size:1.45rem;margin-bottom:22px">Enter your birthday to unlock our story…</p>
+      <form id="birthday-lock-form">
+        <label for="birthday-lock-password" style="display:block;font-size:.8rem;margin-bottom:8px">Your secret birthday code</label>
+        <input id="birthday-lock-password" type="password" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="••••" required />
+        <button type="submit">Unlock my surprise ✨</button>
+        <p id="birthday-lock-error" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
 
   <!-- =========================================================================
        1. HERO / OPENING SCREEN
@@ -1543,6 +1569,44 @@
         if (e.target === couponModal) closeCoupon();
       });
     }
+
+
+    // ---------- BIRTHDAY PASSWORD GATE (bcrypt hash; no plaintext password in source) ----------
+    (function initBirthdayLock(){
+      const lock = document.getElementById('birthday-lock');
+      const form = document.getElementById('birthday-lock-form');
+      const input = document.getElementById('birthday-lock-password');
+      const error = document.getElementById('birthday-lock-error');
+      const storedBcryptHash = '$2b$12$JDkseDgUkXHvUt83SLCHPutQeWZ9VjZkf9O4H7O8kQoH6GlaznThC';
+      if (sessionStorage.getItem('birthdayAccessGranted') === 'yes') {
+        lock?.remove();
+        return;
+      }
+      document.body.style.overflow = 'hidden';
+      form?.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        error.textContent = '';
+        const code = input?.value || '';
+        if (!window.bcrypt || !window.bcrypt.compare) {
+          error.textContent = 'The lock is still waking up. Please refresh and try again.';
+          return;
+        }
+        try {
+          const valid = await window.bcrypt.compare(code, storedBcryptHash);
+          if (valid) {
+            sessionStorage.setItem('birthdayAccessGranted', 'yes');
+            lock.remove();
+            document.body.style.overflow = '';
+          } else {
+            error.textContent = 'Not quite, birthday girl. Try your special date again 💗';
+            input.value = '';
+            input.focus();
+          }
+        } catch (_) {
+          error.textContent = 'Something went wrong. Please try again.';
+        }
+      });
+    })();
 
     // Boot everything once the DOM is ready
     window.addEventListener('DOMContentLoaded', () => {
