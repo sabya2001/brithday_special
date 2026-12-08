@@ -1472,26 +1472,38 @@
       <button id="continue-paths">See what happened next ♥</button>
     </div>
   </section>
-  <!-- Optional soundtrack. Spotify player is user-initiated; no autoplay. -->
-  <details id="spotify-memory">
-    <summary>♫ Our soundtrack · Tap to play</summary>
-    <iframe title="Birthday soundtrack on Spotify" src="https://open.spotify.com/embed/track/14mT8BCOXiUUcGlb7KujkT?utm_source=generator" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-    <a class="block text-xs text-burgundy underline mt-2" href="https://open.spotify.com/track/14mT8BCOXiUUcGlb7KujkT?si=6ivOlS5kQ7KSskE4vuASvg&utm_source=copy-link&sci=spotify%3Acard-config%3A0xZGy3tiZx5SeVeFZpTETs" target="_blank" rel="noopener">Open in Spotify</a>
-  </details>
-
+  <!-- Preload Spotify's official iframe API; playback is requested from the journey click. -->
+  <div id="birthday-music-host" style="position:fixed;bottom:12px;right:12px;width: min(340px, calc(100vw - 24px));z-index:70;transform:translateX(150vw);" aria-hidden="true">
+    <div id="birthday-music-embed"></div>
+  </div>
+  <button id="birthday-music-toggle" type="button" hidden style="position:fixed;bottom:16px;right:16px;z-index:71;background:#5a1e2b;color:#fff7f2;border-radius:999px;padding:10px 16px;font-size:13px;box-shadow:0 4px 18px #5a1e2b33">♫ Play our song</button>
 <script>
 (function(){
-  const soundBar=document.getElementById('journey-soundtrack');
-  const soundPlayer=document.getElementById('soundtrack-player');
-  const soundStatus=document.getElementById('soundtrack-status');
-  let soundtrackStarted=false;
-  window.startBirthdaySoundtrack=function(){
-    if(soundtrackStarted)return;
-    soundtrackStarted=true;
-    soundBar?.classList.add('is-playing');
-    if(soundStatus)soundStatus.textContent='Now playing · our story';
-    if(soundPlayer)soundPlayer.src='https://open.spotify.com/embed/track/14mT8BCOXiUUcGlb7KujkT?utm_source=generator&autoplay=1';
+  const host=document.getElementById('birthday-music-host');
+  const toggle=document.getElementById('birthday-music-toggle');
+  let controller=null, requested=false, ready=false, playing=false;
+  function showFallback(){if(requested&&!playing){toggle.hidden=false;toggle.textContent='♫ Play our song';}}
+  window.onSpotifyIframeApiReady=function(api){
+    api.createController(document.getElementById('birthday-music-embed'),{uri:'spotify:track:14mT8BCOXiUUcGlb7KujkT',width:'100%',height:152},function(c){
+      controller=c;
+      c.addListener('ready',function(){ready=true;if(requested){c.play();setTimeout(showFallback,2500);}});
+      c.addListener('playback_update',function(e){playing=!e.data.isPaused&&!e.data.isBuffering;if(playing){toggle.hidden=true;host.style.transform='translateX(150vw)';host.setAttribute('aria-hidden','true');}else if(requested){showFallback();}});
+    });
   };
+  window.startBirthdaySoundtrack=function(){
+    requested=true;
+    if(controller&&ready)controller.play();
+    setTimeout(showFallback,3000);
+  };
+  toggle.addEventListener('click',function(){
+    if(controller){controller.play();host.style.transform='none';host.setAttribute('aria-hidden','false');}
+    else {window.open('https://open.spotify.com/track/14mT8BCOXiUUcGlb7KujkT','_blank','noopener');}
+  });
+  const spotifyApi=document.createElement('script');
+  spotifyApi.src='https://open.spotify.com/embed/iframe-api/v1';
+  spotifyApi.async=true;
+  spotifyApi.onerror=showFallback;
+  document.head.appendChild(spotifyApi);
   const envelope=document.getElementById('cinematic-envelope');
   const trigger=document.getElementById('envelope-trigger');
   const openBtn=document.getElementById('open-letter-intro');
