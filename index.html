@@ -390,6 +390,8 @@ html.game-locked #hero{min-height:100dvh}
 html.game-locked #journey-progress{visibility:hidden}
 </style><style>
 .reason-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.reason-grid button{border:1px solid #e4bfc5;border-radius:14px;background:#fff8f3;color:#a63d56;padding:10px 2px;font-size:25px;min-height:56px}.reason-grid button span{display:block;font-size:11px}.reason-grid button[aria-pressed=true]{background:#efd0d6}.wish-scene,.star-ending{background:#291722;color:#fce1d8}.wish-cake{margin:24px auto;width:210px}.wish-number{font: bold 64px Georgia;color:#f2ca83;line-height:1}.wish-layer{background:#e8aebc;color:#5a1e2b;border-radius:50% 50% 12px 12px;padding:24px 8px;font-size:20px}.dam-water{height:90px;margin:24px 0;border-radius:50%;background:repeating-radial-gradient(ellipse at 50% 100%,#b9c9c5 0px,#e6e8dd 8px,#f7e7d9 16px);opacity:.7}.star-ending{position:relative;overflow:hidden;padding:70px 20px 85px;border-radius:24px;font-size:16px;isolation:isolate}.star-field{position:absolute;inset:0;z-index:-1;pointer-events:none}.star-field i{position:absolute;border-radius:50%;background:#ffe7bb;box-shadow:0 0 8px #ffe7bb}.star-heart{font-size:100px;color:#e7b3c1;line-height:1.3;text-shadow:0 0 25px #e7b3c1}.star-ending p{line-height:1.7}.clock-unit{background:#fff8f3;border:1px solid #e4bfc5;border-radius:14px;padding:14px 3px;color:#5a1e2b}.clock-unit strong{display:block;font-size:25px}
+</style><style>
+.film-intro{text-align:center;padding:24px 0 36px;color:#5a1e2b}.film-intro small{letter-spacing:.25em;text-transform:uppercase;color:#b76e79}.film-intro h1,.film-chapter h2{font-family:Georgia,serif;font-style:italic;font-size:clamp(30px,6vw,56px);color:#5a1e2b}.film-chapter{position:relative;margin:0 auto 28px;padding:16px 8px 30px;max-width:760px}.film-chapter h2{text-align:center;margin-bottom:18px;font-size:clamp(26px,5vw,42px)}.film-collage{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:center}.film-collage .polaroid{width:100%!important;max-width:none!important;padding:6px!important;transform:rotate(-3deg);margin:0;min-width:0}.film-collage .polaroid:nth-child(2){transform:rotate(3deg) translateY(12px);z-index:2}.film-collage .polaroid:nth-child(3){transform:rotate(-2deg)}.film-collage .polaroid h3{font-size:clamp(11px,2.4vw,19px);text-align:center;margin:7px 0 3px}.film-collage .polaroid .memory-front p,.film-collage .polaroid .memory-turn-btn,.film-collage .polaroid .memory-front>span{display:none}.film-collage .polaroid img{object-fit:cover!important;cursor:zoom-in}.film-collage .polaroid .memory-back{display:none}.film-thread{height:40px;border-left:2px dashed #b76e79;width:1px;margin:auto}.couple-film .film-collage{grid-template-columns:repeat(3,minmax(0,1fr));background:#37232b;padding:14px 8px;border-radius:12px;box-shadow:0 10px 30px #5a1e2b22}.couple-film .polaroid{transform:none!important}.film-clock{display:flex;justify-content:center;gap:8px;margin:20px auto;max-width:360px}.film-clock .clock-unit{flex:1;padding:6px;font-size:11px}.film-clock .clock-unit strong{font-size:20px}.reason-grid{position:relative;display:block!important;max-width:320px;height:280px;margin:12px auto;background:radial-gradient(ellipse,#f5d3d8,transparent 65%)}.reason-grid button{position:absolute;transform:translate(-50%,-50%);width:34px;min-height:34px;padding:0!important;border:0;background:transparent!important;font-size:25px;line-height:1;filter:drop-shadow(0 0 5px #e7a3b7)}.reason-grid button span{font-size:8px}.wish-cake{filter:drop-shadow(0 0 28px #e6b46b55)}.wish-layer{background:linear-gradient(#ffe0d5 0 20%,#e6a8b8 21% 65%,#bd728a 66%);border-bottom:5px solid #a95f79;box-shadow:0 12px 0 -5px #e7c6a9}.wish-number{text-shadow:0 2px 3px #a96f3b}#wish-flames{display:flex;justify-content:center;gap:28px}#wish-flames i{display:block;width:12px;height:23px;border-radius:70% 30% 60% 40%;background:linear-gradient(#fff8cf,#ffc25b,#e47d45);box-shadow:0 0 18px #ffca69;animation:flame .7s alternate infinite}@keyframes flame{to{transform:scale(.8,1.12) rotate(7deg)}}.dam-water{height:160px;background:linear-gradient(#edc1a1,#f7e1c2 45%,#a5b8b3 46%,#728f94);position:relative;overflow:hidden;border-radius:18px}.dam-water:after{content:'';position:absolute;inset:50% 0 0;background:repeating-linear-gradient(0deg,transparent 0 7px,#fff4d344 8px 9px);animation:water 4s ease-in-out infinite alternate}@keyframes water{to{transform:translateY(8px)}}.star-ending{min-height:75vh;display:flex;flex-direction:column;align-items:center;justify-content:center}.star-heart{line-height:1}.film-lightbox{position:fixed;inset:0;background:#21131ff5;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;color:#fff5eb;gap:12px}.film-lightbox img{max-width:95vw;max-height:72vh;object-fit:contain}.film-lightbox button{padding:10px 22px;border:1px solid #e7b3c1;border-radius:99px}.film-lightbox p{text-align:center;max-width:500px}.film-chapter .polaroid{transition:transform .4s}.film-chapter .polaroid:hover{transform:rotate(0) scale(1.04)}@media(prefers-reduced-motion:reduce){#wish-flames i,.dam-water:after{animation:none}}
 </style></head>
 <body class="font-sans antialiased selection:bg-rosegold/25 selection:text-burgundy">
 
@@ -485,76 +487,34 @@ html.game-locked #journey-progress{visibility:hidden}
   <!-- =========================================================================
        2. CHILDHOOD-TO-PRESENT WINDING DASHED-TRAIL TIMELINE
        ========================================================================= -->
-  <main id="timeline" class="relative max-w-3xl mx-auto px-4 sm:px-6 pt-12 pb-16">
-    <!-- Section Intro -->
-    <div class="text-center mb-10 reveal">
-      <span class="text-xs uppercase tracking-[0.25em] text-rosegold font-semibold">Chapter One</span>
-      <h2 class="font-serif italic text-3xl sm:text-5xl text-burgundy font-semibold mt-2">
-        Before Our Paths Met
-      </h2>
-      <p class="text-sm sm:text-base text-charcoal/70 mt-2 max-w-md mx-auto">
-        Long before I knew you, you were already becoming the girl I would lovingly call Bhondu.
-      </p>
-    </div>
-
-    <!--
-      =========================================================================
-      HOW TO CUSTOMIZE PHOTOS & CAPTIONS:
-      1. Photos are stored in images/disha, images/mine and images/together.
-      2. Update the relative image paths when replacing photos.
-      3. Edit the badge (age/date), <h3> title, and <p> caption.
-      =========================================================================
-    -->
-
-<div class="flex justify-center sm:justify-start sm:pl-4 reveal">
-<article class="polaroid w-[82%] max-w-[320px] sm:w-[46%] p-3 pb-5 -rotate-2 hover:rotate-0">
+  <main id="timeline" class="relative max-w-4xl mx-auto px-4 sm:px-6 pt-12 pb-6"><div class="film-intro"><small>A little film about you</small><h1>Little Bhondu.</h1></div><section class="film-chapter "><h2>Once upon a time</h2><div class="film-collage"><article class="polaroid w-[82%] max-w-[320px] sm:w-[46%] p-3 pb-5 -rotate-2 hover:rotate-0">
 <div class="polaroid-tape"></div><span class="absolute -top-3 -right-2 z-20 px-3 py-1 rounded-full bg-burgundy text-cream text-xs font-medium shadow">Baby years</span>
 <div class="aspect-[4/5] w-full overflow-hidden rounded-sm bg-blush"><img src="images/disha/01-baby.webp" alt="Where It All Began" loading="eager" fetchpriority="high" decoding="async" class="w-full h-full object-contain" /></div>
-<h3 class="font-serif text-2xl font-semibold text-burgundy mt-3.5 leading-tight">Where It All Began</h3><p class="font-hand text-xl text-charcoal/90 mt-1 leading-snug">The tiniest smile that would one day change my whole world.</p></article></div>
-<div class="trail-connector h-20 sm:h-28 reveal" data-path="26>74" data-mobile-path="50>50" data-style="childhood"></div><div class="flex justify-center sm:justify-end sm:pr-4 reveal">
-<article class="polaroid w-[82%] max-w-[320px] sm:w-[46%] p-3 pb-5 rotate-2 hover:rotate-0">
+<h3 class="font-serif text-2xl font-semibold text-burgundy mt-3.5 leading-tight">Where It All Began</h3><p class="font-hand text-xl text-charcoal/90 mt-1 leading-snug">The tiniest smile that would one day change my whole world.</p></article><article class="polaroid w-[82%] max-w-[320px] sm:w-[46%] p-3 pb-5 rotate-2 hover:rotate-0">
 <div class="polaroid-tape"></div><span class="absolute -top-3 -right-2 z-20 px-3 py-1 rounded-full bg-burgundy text-cream text-xs font-medium shadow">Early childhood</span>
 <div class="aspect-[4/5] w-full overflow-hidden rounded-sm bg-blush"><img src="images/disha/02-childhood.webp" alt="Little You" loading="eager" fetchpriority="auto" decoding="async" class="w-full h-full object-contain" /></div>
-<h3 class="font-serif text-2xl font-semibold text-burgundy mt-3.5 leading-tight">Little You</h3><p class="font-hand text-xl text-charcoal/90 mt-1 leading-snug">Those curious eyes and that precious little face.</p></article></div>
-<div class="trail-connector h-20 sm:h-28 reveal" data-path="74>26" data-mobile-path="50>50" data-style="childhood"></div><div class="flex justify-center sm:justify-start sm:pl-4 reveal">
-<article class="polaroid w-[82%] max-w-[320px] sm:w-[46%] p-3 pb-5 -rotate-2 hover:rotate-0">
+<h3 class="font-serif text-2xl font-semibold text-burgundy mt-3.5 leading-tight">Little You</h3><p class="font-hand text-xl text-charcoal/90 mt-1 leading-snug">Those curious eyes and that precious little face.</p></article><article class="polaroid w-[82%] max-w-[320px] sm:w-[46%] p-3 pb-5 -rotate-2 hover:rotate-0">
 <div class="polaroid-tape"></div><span class="absolute -top-3 -right-2 z-20 px-3 py-1 rounded-full bg-burgundy text-cream text-xs font-medium shadow">Childhood</span>
 <div class="aspect-[4/5] w-full overflow-hidden rounded-sm bg-blush"><img src="images/disha/03-tea-garden.webp" alt="Little Explorer" loading="lazy" fetchpriority="auto" decoding="async" class="w-full h-full object-contain" /></div>
-<h3 class="font-serif text-2xl font-semibold text-burgundy mt-3.5 leading-tight">Little Explorer</h3><p class="font-hand text-xl text-charcoal/90 mt-1 leading-snug">A little adventurer surrounded by endless green.</p></article></div>
-<div class="trail-connector h-20 sm:h-28 reveal" data-path="26>74" data-mobile-path="50>50" data-style="childhood"></div><div class="flex justify-center sm:justify-end sm:pr-4 reveal">
-<article class="polaroid w-[82%] max-w-[320px] sm:w-[46%] p-3 pb-5 rotate-2 hover:rotate-0">
+<h3 class="font-serif text-2xl font-semibold text-burgundy mt-3.5 leading-tight">Little Explorer</h3><p class="font-hand text-xl text-charcoal/90 mt-1 leading-snug">A little adventurer surrounded by endless green.</p></article></div></section><section class="film-chapter "><h2>Growing into you</h2><div class="film-collage"><article class="polaroid w-[82%] max-w-[320px] sm:w-[46%] p-3 pb-5 rotate-2 hover:rotate-0">
 <div class="polaroid-tape"></div><span class="absolute -top-3 -right-2 z-20 px-3 py-1 rounded-full bg-burgundy text-cream text-xs font-medium shadow">Growing up</span>
 <div class="aspect-[4/5] w-full overflow-hidden rounded-sm bg-blush"><img src="images/disha/04-taj-mahal.webp" alt="A Little Wonder" loading="lazy" fetchpriority="low" decoding="async" class="w-full h-full object-contain" /></div>
-<h3 class="font-serif text-2xl font-semibold text-burgundy mt-3.5 leading-tight">A Little Wonder</h3><p class="font-hand text-xl text-charcoal/90 mt-1 leading-snug">Even beside a wonder of the world, you steal the picture.</p></article></div>
-<div class="trail-connector h-20 sm:h-28 reveal" data-path="74>26" data-mobile-path="50>50" data-style="childhood"></div><div class="flex justify-center sm:justify-start sm:pl-4 reveal">
-<article class="polaroid w-[82%] max-w-[320px] sm:w-[46%] p-3 pb-5 -rotate-2 hover:rotate-0">
+<h3 class="font-serif text-2xl font-semibold text-burgundy mt-3.5 leading-tight">A Little Wonder</h3><p class="font-hand text-xl text-charcoal/90 mt-1 leading-snug">Even beside a wonder of the world, you steal the picture.</p></article><article class="polaroid w-[82%] max-w-[320px] sm:w-[46%] p-3 pb-5 -rotate-2 hover:rotate-0">
 <div class="polaroid-tape"></div><span class="absolute -top-3 -right-2 z-20 px-3 py-1 rounded-full bg-burgundy text-cream text-xs font-medium shadow">Teen years</span>
 <div class="aspect-[4/5] w-full overflow-hidden rounded-sm bg-blush"><img src="images/disha/05-playful-selfie.webp" alt="Your Playful Side" loading="lazy" fetchpriority="low" decoding="async" class="w-full h-full object-contain" /></div>
-<h3 class="font-serif text-2xl font-semibold text-burgundy mt-3.5 leading-tight">Your Playful Side</h3><p class="font-hand text-xl text-charcoal/90 mt-1 leading-snug">A little silliness, a little sparkle, and a smile worth keeping.</p></article></div>
-<div class="trail-connector h-20 sm:h-28 reveal" data-path="26>74" data-mobile-path="50>50" data-style="childhood"></div><div class="flex justify-center sm:justify-end sm:pr-4 reveal">
-<article class="polaroid w-[82%] max-w-[320px] sm:w-[46%] p-3 pb-5 rotate-2 hover:rotate-0">
+<h3 class="font-serif text-2xl font-semibold text-burgundy mt-3.5 leading-tight">Your Playful Side</h3><p class="font-hand text-xl text-charcoal/90 mt-1 leading-snug">A little silliness, a little sparkle, and a smile worth keeping.</p></article><article class="polaroid w-[82%] max-w-[320px] sm:w-[46%] p-3 pb-5 rotate-2 hover:rotate-0">
 <div class="polaroid-tape"></div><span class="absolute -top-3 -right-2 z-20 px-3 py-1 rounded-full bg-burgundy text-cream text-xs font-medium shadow">Young adulthood</span>
 <div class="aspect-[4/5] w-full overflow-hidden rounded-sm bg-blush"><img src="images/disha/06-orange-saree.webp" alt="Blooming Beautifully" loading="lazy" fetchpriority="low" decoding="async" class="w-full h-full object-contain" /></div>
-<h3 class="font-serif text-2xl font-semibold text-burgundy mt-3.5 leading-tight">Blooming Beautifully</h3><p class="font-hand text-xl text-charcoal/90 mt-1 leading-snug">Every chapter brought another beautiful version of you.</p></article></div>
-<div class="trail-connector h-20 sm:h-28 reveal" data-path="74>26" data-mobile-path="50>50" data-style="childhood"></div><div class="flex justify-center sm:justify-start sm:pl-4 reveal">
-<article class="polaroid w-[82%] max-w-[320px] sm:w-[46%] p-3 pb-5 -rotate-2 hover:rotate-0">
+<h3 class="font-serif text-2xl font-semibold text-burgundy mt-3.5 leading-tight">Blooming Beautifully</h3><p class="font-hand text-xl text-charcoal/90 mt-1 leading-snug">Every chapter brought another beautiful version of you.</p></article></div></section><section class="film-chapter "><h2>Simply Disha</h2><div class="film-collage"><article class="polaroid w-[82%] max-w-[320px] sm:w-[46%] p-3 pb-5 -rotate-2 hover:rotate-0">
 <div class="polaroid-tape"></div><span class="absolute -top-3 -right-2 z-20 px-3 py-1 rounded-full bg-burgundy text-cream text-xs font-medium shadow">Young adulthood</span>
 <div class="aspect-[4/5] w-full overflow-hidden rounded-sm bg-blush"><img src="images/disha/07-magenta-saree.webp" alt="That Beautiful Laugh" loading="lazy" fetchpriority="low" decoding="async" class="w-full h-full object-contain" /></div>
-<h3 class="font-serif text-2xl font-semibold text-burgundy mt-3.5 leading-tight">That Beautiful Laugh</h3><p class="font-hand text-xl text-charcoal/90 mt-1 leading-snug">May life always give you reasons to laugh like this.</p></article></div>
-<div class="trail-connector h-20 sm:h-28 reveal" data-path="26>74" data-mobile-path="50>50" data-style="childhood"></div><div class="flex justify-center sm:justify-end sm:pr-4 reveal">
-<article class="polaroid w-[82%] max-w-[320px] sm:w-[46%] p-3 pb-5 rotate-2 hover:rotate-0">
+<h3 class="font-serif text-2xl font-semibold text-burgundy mt-3.5 leading-tight">That Beautiful Laugh</h3><p class="font-hand text-xl text-charcoal/90 mt-1 leading-snug">May life always give you reasons to laugh like this.</p></article><article class="polaroid w-[82%] max-w-[320px] sm:w-[46%] p-3 pb-5 rotate-2 hover:rotate-0">
 <div class="polaroid-tape"></div><span class="absolute -top-3 -right-2 z-20 px-3 py-1 rounded-full bg-burgundy text-cream text-xs font-medium shadow">Young adulthood</span>
 <div class="aspect-[4/5] w-full overflow-hidden rounded-sm bg-blush"><img src="images/disha/08-white-saree.webp" alt="Simply You" loading="lazy" fetchpriority="low" decoding="async" class="w-full h-full object-contain" /></div>
-<h3 class="font-serif text-2xl font-semibold text-burgundy mt-3.5 leading-tight">Simply You</h3><p class="font-hand text-xl text-charcoal/90 mt-1 leading-snug">Grace in the little things, beauty in being yourself.</p></article></div>
-<div class="trail-connector h-20 sm:h-28 reveal" data-path="74>26" data-mobile-path="50>50" data-style="childhood"></div><div class="flex justify-center sm:justify-start sm:pl-4 reveal">
-<article class="polaroid w-[82%] max-w-[320px] sm:w-[46%] p-3 pb-5 -rotate-2 hover:rotate-0">
+<h3 class="font-serif text-2xl font-semibold text-burgundy mt-3.5 leading-tight">Simply You</h3><p class="font-hand text-xl text-charcoal/90 mt-1 leading-snug">Grace in the little things, beauty in being yourself.</p></article><article class="polaroid w-[82%] max-w-[320px] sm:w-[46%] p-3 pb-5 -rotate-2 hover:rotate-0">
 <div class="polaroid-tape"></div><span class="absolute -top-3 -right-2 z-20 px-3 py-1 rounded-full bg-burgundy text-cream text-xs font-medium shadow">Young adulthood</span>
 <div class="aspect-[4/5] w-full overflow-hidden rounded-sm bg-blush"><img src="images/disha/09-festive-outing.webp" alt="A Sky Full of Lights" loading="lazy" fetchpriority="low" decoding="async" class="w-full h-full object-contain" /></div>
-<h3 class="font-serif text-2xl font-semibold text-burgundy mt-3.5 leading-tight">A Sky Full of Lights</h3><p class="font-hand text-xl text-charcoal/90 mt-1 leading-snug">Among all those lights, you still shine the brightest.</p></article></div>
-    <!-- =========================================================================
-         3. THE "PATHS CROSSING" BRANCH SECTION
-         ========================================================================= -->
-    <section id="paths-crossing" class="mt-4">
+<h3 class="font-serif text-2xl font-semibold text-burgundy mt-3.5 leading-tight">A Sky Full of Lights</h3><p class="font-hand text-xl text-charcoal/90 mt-1 leading-snug">Among all those lights, you still shine the brightest.</p></article></div></section><div class="film-thread" aria-hidden="true"></div><section id="paths-crossing" class="mt-4">
       <!-- SPLIT CONNECTOR: One path branches into two parallel dashed trails -->
       <div class="trail-connector h-24 sm:h-32 reveal" data-path="50>24,50>76" data-style="split"></div>
 
@@ -638,55 +598,36 @@ html.game-locked #journey-progress{visibility:hidden}
       </div>
 
       <!-- Shared Relationship Connector -->
-      <div class="trail-connector h-20 sm:h-28 reveal" data-path="50>26" data-mobile-path="50>50" data-style="together"></div>
-
-<div class="flex justify-center sm:justify-start sm:pl-4 reveal">
-<article class="polaroid w-[82%] max-w-[320px] sm:w-[46%] p-3 pb-5 -rotate-2 hover:rotate-0">
+      </section><section class="film-chapter couple-film"><h2>And then, us.</h2><div class="film-collage"><article class="polaroid w-[82%] max-w-[320px] sm:w-[46%] p-3 pb-5 -rotate-2 hover:rotate-0">
 <div class="polaroid-tape"></div><span class="absolute -top-3 -right-2 z-20 px-3 py-1 rounded-full bg-burgundy text-cream text-xs font-medium shadow">First Date</span>
 <div class="aspect-[4/5] w-full overflow-hidden rounded-sm bg-blush"><img src="images/together/01-first-date.webp" alt="Our First Date" loading="lazy" fetchpriority="low" decoding="async" class="w-full h-full object-contain" /></div>
-<h3 class="font-serif text-2xl font-semibold text-burgundy mt-3.5 leading-tight">Our First Date</h3><p class="font-hand text-xl text-charcoal/90 mt-1 leading-snug">The beginning of something neither of us knew would become so beautiful.</p></article></div>
-<div class="trail-connector h-20 sm:h-28 reveal" data-path="26>74" data-mobile-path="50>50" data-style="together"></div><div class="flex justify-center sm:justify-end sm:pr-4 reveal">
-<article class="polaroid w-[82%] max-w-[320px] sm:w-[46%] p-3 pb-5 rotate-2 hover:rotate-0">
+<h3 class="font-serif text-2xl font-semibold text-burgundy mt-3.5 leading-tight">Our First Date</h3><p class="font-hand text-xl text-charcoal/90 mt-1 leading-snug">The beginning of something neither of us knew would become so beautiful.</p></article><article class="polaroid w-[82%] max-w-[320px] sm:w-[46%] p-3 pb-5 rotate-2 hover:rotate-0">
 <div class="polaroid-tape"></div><span class="absolute -top-3 -right-2 z-20 px-3 py-1 rounded-full bg-burgundy text-cream text-xs font-medium shadow">First Trip</span>
 <div class="aspect-[4/5] w-full overflow-hidden rounded-sm bg-blush"><img src="images/together/02-first-trip-boating.webp" alt="Our First Adventure" loading="lazy" fetchpriority="low" decoding="async" class="w-full h-full object-contain" /></div>
-<h3 class="font-serif text-2xl font-semibold text-burgundy mt-3.5 leading-tight">Our First Adventure</h3><p class="font-hand text-xl text-charcoal/90 mt-1 leading-snug">Our first little adventure on the water, with so many more waiting ahead.</p></article></div>
-<div class="trail-connector h-20 sm:h-28 reveal" data-path="74>26" data-mobile-path="50>50" data-style="together"></div><div class="flex justify-center sm:justify-start sm:pl-4 reveal">
-<article class="polaroid w-[82%] max-w-[320px] sm:w-[46%] p-3 pb-5 -rotate-2 hover:rotate-0">
+<h3 class="font-serif text-2xl font-semibold text-burgundy mt-3.5 leading-tight">Our First Adventure</h3><p class="font-hand text-xl text-charcoal/90 mt-1 leading-snug">Our first little adventure on the water, with so many more waiting ahead.</p></article><article class="polaroid w-[82%] max-w-[320px] sm:w-[46%] p-3 pb-5 -rotate-2 hover:rotate-0">
 <div class="polaroid-tape"></div><span class="absolute -top-3 -right-2 z-20 px-3 py-1 rounded-full bg-burgundy text-cream text-xs font-medium shadow">Twinning</span>
 <div class="aspect-[4/5] w-full overflow-hidden rounded-sm bg-blush"><img src="images/together/03-yellow-outing.webp" alt="Twinning in Yellow" loading="lazy" fetchpriority="low" decoding="async" class="w-full h-full object-contain" /></div>
-<h3 class="font-serif text-2xl font-semibold text-burgundy mt-3.5 leading-tight">Twinning in Yellow</h3><p class="font-hand text-xl text-charcoal/90 mt-1 leading-snug">Matching outfits, matching vibes, and a little extra sunshine.</p></article></div>
-<div class="trail-connector h-20 sm:h-28 reveal" data-path="26>74" data-mobile-path="50>50" data-style="together"></div><div class="flex justify-center sm:justify-end sm:pr-4 reveal">
-<article class="polaroid w-[82%] max-w-[320px] sm:w-[46%] p-3 pb-5 rotate-2 hover:rotate-0">
+<h3 class="font-serif text-2xl font-semibold text-burgundy mt-3.5 leading-tight">Twinning in Yellow</h3><p class="font-hand text-xl text-charcoal/90 mt-1 leading-snug">Matching outfits, matching vibes, and a little extra sunshine.</p></article></div></section><section class="film-chapter couple-film"><h2>My favourite memories</h2><div class="film-collage"><article class="polaroid w-[82%] max-w-[320px] sm:w-[46%] p-3 pb-5 rotate-2 hover:rotate-0">
 <div class="polaroid-tape"></div><span class="absolute -top-3 -right-2 z-20 px-3 py-1 rounded-full bg-burgundy text-cream text-xs font-medium shadow">Little Moments</span>
 <div class="aspect-[4/5] w-full overflow-hidden rounded-sm bg-blush"><img src="images/together/04-cafe-memory.webp" alt="Just You & Me" loading="lazy" fetchpriority="low" decoding="async" class="w-full h-full object-contain" /></div>
-<h3 class="font-serif text-2xl font-semibold text-burgundy mt-3.5 leading-tight">Just You & Me</h3><p class="font-hand text-xl text-charcoal/90 mt-1 leading-snug">My favourite view will always be you.</p></article></div>
-<div class="trail-connector h-20 sm:h-28 reveal" data-path="74>26" data-mobile-path="50>50" data-style="together"></div><div class="flex justify-center sm:justify-start sm:pl-4 reveal">
-<article class="polaroid w-[82%] max-w-[320px] sm:w-[46%] p-3 pb-5 -rotate-2 hover:rotate-0">
+<h3 class="font-serif text-2xl font-semibold text-burgundy mt-3.5 leading-tight">Just You & Me</h3><p class="font-hand text-xl text-charcoal/90 mt-1 leading-snug">My favourite view will always be you.</p></article><article class="polaroid w-[82%] max-w-[320px] sm:w-[46%] p-3 pb-5 -rotate-2 hover:rotate-0">
 <div class="polaroid-tape"></div><span class="absolute -top-3 -right-2 z-20 px-3 py-1 rounded-full bg-burgundy text-cream text-xs font-medium shadow">Second Anniversary</span>
 <div class="aspect-[4/5] w-full overflow-hidden rounded-sm bg-blush"><img src="images/together/05-second-anniversary.webp" alt="Two Years of Us" loading="lazy" fetchpriority="low" decoding="async" class="w-full h-full object-contain" /></div>
-<h3 class="font-serif text-2xl font-semibold text-burgundy mt-3.5 leading-tight">Two Years of Us</h3><p class="font-hand text-xl text-charcoal/90 mt-1 leading-snug">Two years of memories, laughter, and choosing each other.</p></article></div>
-<div class="trail-connector h-20 sm:h-28 reveal" data-path="26>50" data-mobile-path="50>50" data-style="together"></div><div class="flex justify-center  reveal">
-<article class="polaroid w-[82%] max-w-[320px] sm:w-[46%] p-3 pb-5 -rotate-2 hover:rotate-0">
+<h3 class="font-serif text-2xl font-semibold text-burgundy mt-3.5 leading-tight">Two Years of Us</h3><p class="font-hand text-xl text-charcoal/90 mt-1 leading-snug">Two years of memories, laughter, and choosing each other.</p></article><article class="polaroid w-[82%] max-w-[320px] sm:w-[46%] p-3 pb-5 -rotate-2 hover:rotate-0">
 <div class="polaroid-tape"></div><span class="absolute -top-3 -right-2 z-20 px-3 py-1 rounded-full bg-burgundy text-cream text-xs font-medium shadow">Today ✨</span>
 <div class="aspect-[4/5] w-full overflow-hidden rounded-sm bg-blush"><img src="images/together/06-latest-outing.webp" alt="Right Here, Right Now" loading="lazy" fetchpriority="low" decoding="async" class="w-full h-full object-contain" /></div>
-<h3 class="font-serif text-2xl font-semibold text-burgundy mt-3.5 leading-tight">Right Here, Right Now</h3><p class="font-hand text-xl text-charcoal/90 mt-1 leading-snug">Of all our chapters, my favourite is the one we're still writing.</p></article></div>
-      <!-- Final Connector Leading to the Grand Finale -->
-      <div class="trail-connector h-24 sm:h-28 reveal" data-path="50>50" data-style="together"></div>
-    </section>
-  </main>
+<h3 class="font-serif text-2xl font-semibold text-burgundy mt-3.5 leading-tight">Right Here, Right Now</h3><p class="font-hand text-xl text-charcoal/90 mt-1 leading-snug">Of all our chapters, my favourite is the one we're still writing.</p></article></div></section><div id="us-clock" class="film-clock" aria-label="Time together"></div></main>
 
   <!-- =========================================================================
        4. THE "BANGER" GRAND FINALE
        ========================================================================= -->
   <section id="finale" class="relative px-4 pt-6 pb-20 text-center">
-    <section class="text-center mx-auto max-w-xl px-4 py-12">
-<h2 class="font-serif italic text-4xl text-burgundy">Since 8 August 2024</h2><p class="mt-3 text-charcoal/70">Every day of us, and I still smile at the thought of you.</p><div id="us-clock" class="mt-5 grid grid-cols-3 gap-2" aria-label="Time together"></div>
-</section>
+    
 <section class="mx-auto max-w-xl px-6 py-12 text-center">
-<p class="text-rosegold uppercase tracking-widest text-xs">A memory close to my heart</p><h2 class="font-serif italic text-4xl text-burgundy mt-4">Beside Maithon Dam</h2><div class="dam-water" aria-hidden="true"></div><p class="font-serif italic text-xl leading-relaxed text-charcoal/80">Your first birthday together with me. You cried in my arms, feeling so much all at once. I still treasure that quiet moment beside the water, just holding you close.</p>
+<p class="text-rosegold uppercase tracking-widest text-xs">A memory close to my heart</p><h2 class="font-serif italic text-4xl text-burgundy mt-4">Beside Maithon Dam</h2><div class="dam-water" aria-hidden="true"></div><p class="font-serif italic text-xl leading-relaxed text-charcoal/80">Your first birthday with me.<br>I’d hold you like that all over again.</p>
 </section>
-<section class="mx-auto max-w-xl px-4 py-12 text-center"><p class="text-rosegold uppercase tracking-widest text-xs">A little surprise</p><h2 class="font-serif italic text-4xl text-burgundy mt-3">23 reasons I love you</h2><p class="mt-3">Tap a heart, Bhondu.</p><div id="reason-hearts" class="reason-grid mt-6"></div><p id="reason-message" aria-live="polite" class="font-serif italic text-xl text-burgundy mt-5 min-h-[5rem]">Every heart holds a little reminder.</p></section>
-<section class="wish-scene mx-auto max-w-xl px-5 py-10 text-center rounded-3xl"><h2 class="font-serif italic text-4xl">Make a wish, Bhondu</h2><div class="wish-cake" aria-hidden="true"><div id="wish-flames">✦ &nbsp; ✦</div><div class="wish-number">23</div><div class="wish-layer">♥ &nbsp; Disha &nbsp; ♥</div></div><button id="wish-button" type="button" class="rounded-full bg-cream text-burgundy px-6 py-3">Blow out the candles ✨</button><p id="wish-message" aria-live="polite" class="mt-4"></p></section><div class="max-w-xl mx-auto reveal mt-16">
+<section class="mx-auto max-w-xl px-4 py-12 text-center"><p class="text-rosegold uppercase tracking-widest text-xs">A little surprise</p><h2 class="font-serif italic text-4xl text-burgundy mt-3">23 reasons I love you</h2><p class="mt-3">23 reasons. One very special girl.</p><div id="reason-hearts" class="reason-grid mt-6"></div><p id="reason-message" aria-live="polite" class="font-serif italic text-xl text-burgundy mt-5 min-h-[5rem]">Your innocence.</p></section>
+<section class="wish-scene mx-auto max-w-xl px-5 py-10 text-center rounded-3xl"><h2 class="font-serif italic text-4xl">Make a wish, Bhondu</h2><div class="wish-cake" aria-hidden="true"><div id="wish-flames"><i></i><i></i></div><div class="wish-number">23</div><div class="wish-layer">♥ &nbsp; Disha &nbsp; ♥</div></div><button id="wish-button" type="button" class="rounded-full bg-cream text-burgundy px-6 py-3">Blow out the candles ✨</button><p id="wish-message" aria-live="polite" class="mt-4"></p></section><div class="max-w-xl mx-auto reveal mt-16">
       <span class="text-xs uppercase tracking-[0.25em] text-rosegold font-semibold">The Grand Finale</span>
       <h2 class="font-serif italic text-3xl sm:text-5xl text-burgundy font-semibold mt-2 mb-8">
         One Last Thing...
@@ -756,7 +697,7 @@ html.game-locked #journey-progress{visibility:hidden}
     <p class="mt-1.5 text-[11px] text-rosegold/70 italic">Psst... there are 4 little secrets hidden on this page</p>
     <!-- Final birthday sign-off -->
     <div id="star-ending" class="star-ending mt-10">
-      <div class="star-field" aria-hidden="true"></div><div class="star-heart" aria-hidden="true">♡</div>
+      <div class="star-field" aria-hidden="true"></div><div class="star-heart" aria-hidden="true"><svg viewBox="0 0 240 170" width="200"><path d="M120 150 40 80 35 45 65 20 95 25 120 52 145 25 175 20 205 45 200 80Z" fill="none" stroke="#e7b3c1" stroke-width="1.5" stroke-dasharray="3 5"/><circle cx="120" cy="150" r="3" fill="#ffe7bb"/><circle cx="40" cy="80" r="3" fill="#ffe7bb"/><circle cx="35" cy="45" r="3" fill="#ffe7bb"/><circle cx="65" cy="20" r="3" fill="#ffe7bb"/><circle cx="95" cy="25" r="3" fill="#ffe7bb"/><circle cx="120" cy="52" r="3" fill="#ffe7bb"/><circle cx="145" cy="25" r="3" fill="#ffe7bb"/><circle cx="175" cy="20" r="3" fill="#ffe7bb"/><circle cx="205" cy="45" r="3" fill="#ffe7bb"/><circle cx="200" cy="80" r="3" fill="#ffe7bb"/></svg></div>
       <p>Of all the people, in all the places, in all the moments...</p>
       <h2 class="font-serif italic text-4xl mt-5">I'm so glad it was you.</h2>
       <h2 class="font-serif italic text-5xl sm:text-7xl mt-10">Happy 23rd,<br>my Bhondu! ♥</h2>
@@ -1593,12 +1534,14 @@ html.game-locked #journey-progress{visibility:hidden}
 </script><script>
 (function(){
 const reasons=["Your childlike innocence.","The adorable way you speak.","The little Bhondu moments that make me smile.","The way our Motu joke never gets old.","Your playful expressions.","The joy of hearing your voice.","The way you let yourself feel things deeply.","How ordinary moments feel special with you.","The comfort of holding you close.","The little conversations I never want to end.","Your silly side.","The way you make me laugh.","The memories of our first date.","The adventures we have shared.","The quiet moments when words aren't needed.","The trust you showed me at Maithon Dam.","The way you can be yourself with me.","Your smile in our photographs.","The happiness of celebrating you.","Every version of you in this little album.","The feeling of being together.","The fact that I get to call you my Bhondu.","Simply because you are Disha."];
-const grid=document.getElementById('reason-hearts'),msg=document.getElementById('reason-message');
-reasons.forEach((reason,i)=>{const btn=document.createElement('button');btn.type='button';btn.setAttribute('aria-label','Reason '+(i+1));btn.setAttribute('aria-pressed','false');btn.innerHTML='♡<span>'+(i+1)+'</span>';btn.addEventListener('click',()=>{btn.setAttribute('aria-pressed','true');btn.firstChild.nodeValue='♥';msg.textContent=reason;});grid.appendChild(btn);});
-const clock=document.getElementById('us-clock');function tick(){const days=Math.max(0,Math.floor((Date.now()-Date.parse('2024-08-08T00:00:00+05:30'))/86400000));const hours=Math.floor((Date.now()-Date.parse('2024-08-08T00:00:00+05:30'))/3600000)%24;const minutes=Math.floor(Date.now()/60000)%60;clock.innerHTML=[[days,'Days'],[hours,'Hours'],[minutes,'Minutes']].map(([v,l])=>'<div class="clock-unit"><strong>'+v+'</strong>'+l+'</div>').join('');}tick();setInterval(tick,15000);
+const grid=document.getElementById('reason-hearts'),msg=document.getElementById('reason-message');let reasonIndex=0;
+reasons.forEach((reason,i)=>{const btn=document.createElement('button');btn.type='button';btn.setAttribute('aria-label','Reason '+(i+1));btn.setAttribute('aria-pressed','false');btn.innerHTML='♡<span>'+(i+1)+'</span>';btn.addEventListener('click',()=>{btn.setAttribute('aria-pressed','true');btn.firstChild.nodeValue='♥';msg.textContent=reason;});grid.appendChild(btn);const angle=i*2*Math.PI/23;btn.style.left=(50+2.65*16*Math.pow(Math.sin(angle),3))+'%';btn.style.top=(43-2.65*(13*Math.cos(angle)-5*Math.cos(2*angle)-2*Math.cos(3*angle)-Math.cos(4*angle)))+'%';}); const picks=[0,1,3,15,22];let reasonTimer;const reasonObserver=new IntersectionObserver(entries=>{if(entries[0].isIntersecting){reasonObserver.disconnect();reasonTimer=setInterval(()=>{reasonIndex++;if(reasonIndex>=picks.length){clearInterval(reasonTimer);return;}msg.textContent=reasons[picks[reasonIndex]];},2200);}});reasonObserver.observe(grid);grid.addEventListener("click",()=>clearInterval(reasonTimer));
+const clock=document.getElementById('us-clock');function tick(){const days=Math.max(0,Math.floor((Date.now()-Date.parse('2024-08-08T00:00:00+05:30'))/86400000));const hours=Math.floor((Date.now()-Date.parse('2024-08-08T00:00:00+05:30'))/3600000)%24;const minutes=Math.floor((Date.now()-Date.parse("2024-08-08T00:00:00+05:30"))/60000)%60;clock.innerHTML=[[days,'Days'],[hours,'Hours'],[minutes,'Minutes']].map(([v,l])=>'<div class="clock-unit"><strong>'+v+'</strong>'+l+'</div>').join('');}tick();setInterval(tick,15000);
 document.getElementById('wish-button').addEventListener('click',function(){document.getElementById('wish-flames').style.visibility='hidden';document.getElementById('wish-message').textContent='Whatever you wished for, I hope life gives you even more.';this.disabled=true;this.textContent='Wish made ♥';if(typeof confetti==='function')confetti({particleCount:100,spread:90,origin:{y:.65}});});
 const ending=document.getElementById('star-ending');const stars=ending.querySelector('.star-field');for(let i=0;i<65;i++){const star=document.createElement('i');star.style.cssText='left:'+((i*137.51)%100)+'%;top:'+((i*73.19)%100)+'%;width:'+ (i%8===0?3:1.5)+'px;height:'+(i%8===0?3:1.5)+'px;opacity:'+(.25+(i%5)*.13);stars.appendChild(star);}
 if('IntersectionObserver'in window){const obs=new IntersectionObserver(entries=>{if(entries[0].isIntersecting){window.fadeBirthdaySoundtrack?.();obs.disconnect();}},{threshold:.45});obs.observe(ending);}
 })();
+</script><script>
+document.querySelectorAll('.film-collage .polaroid img').forEach(img=>{let timer;img.addEventListener('click',()=>{clearTimeout(timer);timer=setTimeout(()=>{if(document.querySelector('.film-lightbox'))return;const card=img.closest('.polaroid'),overlay=document.createElement('div');overlay.className='film-lightbox';overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');const photo=document.createElement('img');photo.src=img.src;photo.alt=img.alt;const caption=document.createElement('p');caption.textContent=card.querySelector('.memory-front p')?.textContent||'';const close=document.createElement('button');close.textContent='Close ×';const dismiss=()=>{overlay.remove();document.removeEventListener('keydown',key);};const key=e=>{if(e.key==='Escape')dismiss();};close.onclick=dismiss;overlay.append(photo,caption,close);document.body.append(overlay);document.addEventListener('keydown',key);close.focus();},450);});img.addEventListener('dblclick',()=>clearTimeout(timer));});
 </script></body>
 </html>
