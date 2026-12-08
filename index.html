@@ -449,15 +449,6 @@ html.game-locked #journey-progress{visibility:hidden}
           Ready to see your surprise?
         </p>
 
-        <!-- 5 Progress Dots -->
-        <div id="dodge-dots" class="flex items-center justify-center gap-2 mb-3" aria-hidden="true">
-          <span class="w-2.5 h-2.5 rounded-full bg-rosegoldLight/50 transition-all duration-300"></span>
-          <span class="w-2.5 h-2.5 rounded-full bg-rosegoldLight/50 transition-all duration-300"></span>
-          <span class="w-2.5 h-2.5 rounded-full bg-rosegoldLight/50 transition-all duration-300"></span>
-          <span class="w-2.5 h-2.5 rounded-full bg-rosegoldLight/50 transition-all duration-300"></span>
-          <span class="w-2.5 h-2.5 rounded-full bg-rosegoldLight/50 transition-all duration-300"></span>
-        </div>
-
         <!-- Bounded dodge zone so the button never flies off-screen -->
         <div id="playful-zone" class="relative w-full h-44 sm:h-40 rounded-3xl">
           <!-- Start the Journey Button (Dodges 5 times before unlocking!) -->
@@ -1020,7 +1011,6 @@ html.game-locked #journey-progress{visibility:hidden}
       const startBtnLabel = document.getElementById('start-btn-label');
       const playfulZone = document.getElementById('playful-zone');
       const tauntEl = document.getElementById('playful-taunt');
-      const dodgeDots = document.querySelectorAll('#dodge-dots span');
 
       const MAX_DODGES = 5;
       let dodgeCount = 0;
@@ -1044,7 +1034,7 @@ html.game-locked #journey-progress{visibility:hidden}
         'Too slow! 💨',
         'Missed me! 🏃‍♀️',
         'Almost had it! 🤭',
-        'One last try... 👀',
+        'Catch me if you can! 👀',
       ];
 
       const cheekyTaunts = [
@@ -1065,11 +1055,6 @@ html.game-locked #journey-progress{visibility:hidden}
 
         dodgeCount++;
 
-        // Fill progress dot
-        if (dodgeDots[dodgeCount - 1]) {
-          dodgeDots[dodgeCount - 1].classList.remove('bg-rosegoldLight/50');
-          dodgeDots[dodgeCount - 1].classList.add('bg-burgundy', 'scale-125');
-        }
 
         // Update cheeky taunt
         if (tauntEl) {
