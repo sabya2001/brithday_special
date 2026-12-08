@@ -1587,12 +1587,13 @@
         event.preventDefault();
         error.textContent = '';
         const code = (input?.value || '').trim();
-        if (!window.bcrypt || typeof window.bcrypt.compare !== 'function') {
+        const bcrypt = window.dcodeIO && window.dcodeIO.bcrypt;
+        if (!bcrypt || typeof bcrypt.compare !== 'function') {
           error.textContent = 'Password checker failed to load. Check your connection, then refresh the page.';
           return;
         }
         try {
-          const valid = await window.bcrypt.compare(code, storedBcryptHash);
+          const valid = await bcrypt.compare(code, storedBcryptHash);
           if (valid) {
             sessionStorage.setItem('birthdayAccessGranted', 'yes');
             lock.remove();
