@@ -1,0 +1,45 @@
+name: Optimize birthday photos
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'images/**/*.jpg'
+      - '.github/workflows/optimize-photos.yml'
+permissions:
+  contents: write
+jobs:
+  optimize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install Pillow
+      - name: Generate optimized WebP photos and update HTML
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from PIL import Image, ImageOps
+          import re
+          html = Path('index.html')
+          text = html.read_text(encoding='utf-8')
+          for p in sorted(Path('images').rglob('*.jpg')):
+              out = p.with_suffix('.webp')
+              with Image.open(p) as source:
+                  im = ImageOps.exif_transpose(source).convert('RGB')
+                  im.thumbnail((1200, 1200), Image.Resampling.LANCZOS)
+                  im.save(out, 'WEBP', quality=82, method=6)
+              print(p, p.stat().st_size, '->', out.stat().st_size)
+              text = text.replace('src="' + p.as_posix() + '"', 'src="' + out.as_posix() + '"')
+          html.write_text(text, encoding='utf-8')
+          PY
+      - name: Commit optimized assets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add images index.html
+          if ! git diff --cached --quiet; then
+            git commit -m "Optimize birthday photos to WebP"
+            git push
+          fi
