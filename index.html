@@ -362,12 +362,14 @@
 #paths-cinematic h2{font-family:'Cormorant Garamond',serif;font-size:clamp(2.5rem,8vw,5rem);font-style:italic;line-height:1.05}
 #paths-cinematic p{font-family:'Caveat',cursive;font-size:1.7rem;color:#e8c4a0;margin:14px 0 24px}
 #paths-cinematic button{border:1px solid #e8c4a0;border-radius:999px;padding:12px 24px;background:#f8e6df;color:#5a1e2b}
-#spotify-memory{position:fixed;right:14px;bottom:14px;z-index:70;width:min(330px,calc(100vw - 28px));border:1px solid #d9a79b;border-radius:14px;background:#fffaf5eF;box-shadow:0 10px 30px #5a1e2b20;padding:10px}
-#spotify-memory summary{cursor:pointer;color:#5a1e2b;font-size:12px;font-weight:600;letter-spacing:.06em}
-#spotify-memory iframe{display:block;width:100%;height:80px;border:0;border-radius:10px;margin-top:8px}
+#journey-soundtrack{position:fixed;right:14px;bottom:14px;z-index:70;width:min(350px,calc(100vw - 28px));padding:10px 12px;border:1px solid #d9a79b;border-radius:16px;background:#fffaf5ee;box-shadow:0 10px 30px #5a1e2b25;backdrop-filter:blur(12px);display:flex;align-items:center;gap:10px;opacity:0;transform:translateY(18px);visibility:hidden;transition:opacity .45s,transform .45s,visibility .45s}
+#journey-soundtrack.is-playing{opacity:1;transform:translateY(0);visibility:visible}
+.soundtrack-note{font-size:11px;font-weight:600;color:#5a1e2b;min-width:78px;line-height:1.35}
+#soundtrack-player{width:100%;height:80px;border:0;border-radius:10px;flex:1;min-width:0}
+#journey-soundtrack a{font-size:10px;color:#7a2b3b;text-decoration:underline;white-space:nowrap}
 .future-promise{display:none;margin-top:18px;padding:16px;border-radius:14px;background:linear-gradient(135deg,#f8e6df,#fffaf5);border:1px dashed #b76e79;font-family:'Caveat',cursive;font-size:1.45rem;color:#5a1e2b}
 .future-promise.is-revealed{display:block;animation:modalPop .5s ease}
-@media(max-width:640px){#spotify-memory{right:10px;bottom:10px} .envelope{height:185px}}
+@media(max-width:640px){#journey-soundtrack{right:10px;bottom:10px;gap:7px;padding:8px} .soundtrack-note{min-width:62px;font-size:10px}#soundtrack-player{height:80px}#journey-soundtrack a{font-size:9px} .envelope{height:185px}}
 @media(prefers-reduced-motion:reduce){#cinematic-envelope,#paths-cinematic,.envelope-flap{transition:none}}
 
   </style>
@@ -1285,6 +1287,7 @@
         if (!isUnlocked) {
           triggerDodge(e);
         } else {
+          window.startBirthdaySoundtrack?.();
           document.getElementById('timeline')?.scrollIntoView({ behavior: 'smooth' });
         }
       });
@@ -1590,6 +1593,17 @@
 
 <script>
 (function(){
+  const soundBar=document.getElementById('journey-soundtrack');
+  const soundPlayer=document.getElementById('soundtrack-player');
+  const soundStatus=document.getElementById('soundtrack-status');
+  let soundtrackStarted=false;
+  window.startBirthdaySoundtrack=function(){
+    if(soundtrackStarted)return;
+    soundtrackStarted=true;
+    soundBar?.classList.add('is-playing');
+    if(soundStatus)soundStatus.textContent='Now playing · our story';
+    if(soundPlayer)soundPlayer.src='https://open.spotify.com/embed/track/14mT8BCOXiUUcGlb7KujkT?utm_source=generator&autoplay=1';
+  };
   const envelope=document.getElementById('cinematic-envelope');
   const trigger=document.getElementById('envelope-trigger');
   const openBtn=document.getElementById('open-letter-intro');
