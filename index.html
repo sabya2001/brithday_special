@@ -1045,6 +1045,35 @@ html.game-locked #journey-progress{visibility:hidden}
         'Fine, I surrender! Tap me to start 💕',
       ];
 
+      // Lightweight synthesized game effects, unlocked by a real user gesture.
+      let gameAudio;
+      function prepareGameAudio(){
+        try{
+          const Audio=window.AudioContext||window.webkitAudioContext;
+          if(!Audio)return;
+          if(!gameAudio)gameAudio=new Audio();
+          if(gameAudio.state==='suspended')gameAudio.resume().catch(()=>{});
+        }catch(_){}
+      }
+      document.addEventListener('pointerdown',prepareGameAudio,{capture:true,once:true});
+      document.addEventListener('keydown',prepareGameAudio,{capture:true,once:true});
+      function gameSound(won){
+        prepareGameAudio();
+        if(!gameAudio)return;
+        const play=()=>{
+          if(gameAudio.state!=='running')return;
+          const t=gameAudio.currentTime;
+          const notes=won?[523.25,659.25,783.99,1046.5]:[480];
+          notes.forEach((hz,i)=>{
+            const o=gameAudio.createOscillator(),g=gameAudio.createGain(),at=t+i*.095;
+            o.type=won?'sine':'triangle';o.frequency.setValueAtTime(hz,at);
+            if(!won){o.frequency.exponentialRampToValueAtTime(850,at+.055);o.frequency.exponentialRampToValueAtTime(290,at+.17);}
+            g.gain.setValueAtTime(.001,at);g.gain.exponentialRampToValueAtTime(won?.075:.09,at+.018);g.gain.exponentialRampToValueAtTime(.001,at+.21);
+            o.connect(g);g.connect(gameAudio.destination);o.start(at);o.stop(at+.23);
+          });
+        };
+        if(gameAudio.state==='running')play();else gameAudio.resume().then(play).catch(()=>{});
+      }
       function triggerDodge(e) {
         if (isUnlocked) return;
         const now = Date.now();
@@ -1054,6 +1083,7 @@ html.game-locked #journey-progress{visibility:hidden}
         if (e) e.preventDefault();
 
         dodgeCount++;
+        gameSound(dodgeCount >= MAX_DODGES);
 
 
         // Update cheeky taunt
@@ -1284,9 +1314,11 @@ html.game-locked #journey-progress{visibility:hidden}
 
       // --- EASTER EGG #2: Double-tap any Polaroid photo to "like" it ---
       document.querySelectorAll('.polaroid').forEach((card) => {
-        const photoBox = card.querySelector('.aspect-square, .aspect-\\[4\\/3\\]');
+        const photoBox = card.querySelector('img')?.parentElement;
         if (!photoBox) return;
         photoBox.classList.add('relative', 'cursor-pointer', 'select-none');
+        photoBox.style.touchAction='manipulation';
+        photoBox.querySelector('img').draggable=false;
 
         let lastTap = 0;
         const handlePhotoLike = () => {
@@ -1306,15 +1338,18 @@ html.game-locked #journey-progress{visibility:hidden}
           markEggFound('polaroid-like', 'Secret #2: Double-tapped! This memory is a favorite too 📸❤️');
         };
 
-        photoBox.addEventListener('click', () => {
-          const now = Date.now();
-          if (now - lastTap < 340) {
-            handlePhotoLike();
-            lastTap = 0;
-          } else {
-            lastTap = now;
-          }
+        let lastLike=0, down=null;
+        function likeOnce(){const now=Date.now();if(now-lastLike<450)return;lastLike=now;handlePhotoLike();}
+        photoBox.addEventListener('pointerdown',e=>{if(e.isPrimary)down={x:e.clientX,y:e.clientY};});
+        photoBox.addEventListener('pointercancel',()=>{down=null;lastTap=0;});
+        photoBox.addEventListener('pointerup',e=>{
+          if(!e.isPrimary||!down)return;
+          const moved=Math.hypot(e.clientX-down.x,e.clientY-down.y);down=null;
+          if(moved>18){lastTap=0;return;}
+          const now=Date.now();
+          if(now-lastTap<420){lastTap=0;likeOnce();}else lastTap=now;
         });
+        photoBox.addEventListener('dblclick',e=>{e.preventDefault();likeOnce();});
       });
 
       // --- EASTER EGG #3: Tap the glowing Heart Junction 3 times ---
