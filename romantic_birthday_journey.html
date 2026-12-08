@@ -1,0 +1,1516 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday, Disha!</title>
+
+  <!-- Google Fonts: Cormorant Garamond (Serif), DM Sans (Sans), Caveat (Handwritten) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN (No build tools required) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FDF8F3',
+            blush: '#F6E4DE',
+            burgundy: '#5A1E2B',
+            burgundyLight: '#7A2B3B',
+            charcoal: '#2D2326',
+            rosegold: '#B76E79',
+            rosegoldLight: '#D9A79B',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
+            hand: ['"Caveat"', 'cursive'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Custom CSS for Polaroids, Sparkles, Dashed Trails, Gift Box & Easter Eggs -->
+  <style>
+    :root {
+      --cream: #FDF8F3;
+      --blush: #F6E4DE;
+      --burgundy: #5A1E2B;
+      --charcoal: #2D2326;
+      --rosegold: #B76E79;
+      --rosegold-light: #D9A79B;
+    }
+
+    body {
+      background: linear-gradient(180deg, #FDF8F3 0%, #F9ECE7 35%, #F5E0D9 65%, #FDF8F3 100%);
+      color: var(--charcoal);
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button {
+      touch-action: manipulation;
+    }
+
+    /* ---------- HERO FLOATING SPARKLES ---------- */
+    .sparkle {
+      position: absolute;
+      bottom: -24px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, #ffffff 0%, #D9A79B 55%, transparent 75%);
+      opacity: 0;
+      pointer-events: none;
+      animation: floatSparkle linear infinite;
+    }
+
+    @keyframes floatSparkle {
+      0% {
+        transform: translateY(0) scale(0.5);
+        opacity: 0;
+      }
+      18% {
+        opacity: 0.85;
+      }
+      85% {
+        opacity: 0.55;
+      }
+      100% {
+        transform: translateY(-108vh) scale(1.15);
+        opacity: 0;
+      }
+    }
+
+    /* ---------- POLAROID CARDS & TAPE ---------- */
+    .polaroid {
+      position: relative;
+      background: #ffffff;
+      border-radius: 6px;
+      box-shadow: 0 12px 32px rgba(90, 30, 43, 0.13), 0 2px 6px rgba(45, 35, 38, 0.06);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+
+    .polaroid:hover {
+      box-shadow: 0 18px 42px rgba(90, 30, 43, 0.2), 0 4px 10px rgba(45, 35, 38, 0.08);
+    }
+
+    /* Translucent washi tape strip at top center of each Polaroid */
+    .polaroid-tape {
+      position: absolute;
+      top: -11px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-2deg);
+      width: 72px;
+      height: 22px;
+      background: rgba(217, 167, 155, 0.42);
+      border-left: 1px dashed rgba(183, 110, 121, 0.25);
+      border-right: 1px dashed rgba(183, 110, 121, 0.25);
+      backdrop-filter: blur(2px);
+      z-index: 15;
+      pointer-events: none;
+    }
+
+    .polaroid-highlight {
+      border: 2px solid var(--rosegold);
+      background: linear-gradient(180deg, #ffffff 0%, #FFF7F2 100%);
+      box-shadow: 0 0 0 6px rgba(183, 110, 121, 0.14), 0 18px 44px rgba(90, 30, 43, 0.22);
+    }
+
+    /* ---------- DASHED SVG TRAIL CONNECTORS ---------- */
+    .trail-connector svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
+
+    .trail-connector path {
+      fill: none;
+      stroke-linecap: round;
+      vector-effect: non-scaling-stroke;
+    }
+
+    .path-childhood {
+      stroke: var(--rosegold);
+      stroke-width: 2.5;
+      stroke-dasharray: 10 9;
+    }
+
+    .path-her {
+      stroke: var(--burgundy);
+      stroke-width: 2.6;
+      stroke-dasharray: 4 9;
+    }
+
+    .path-him {
+      stroke: var(--rosegold);
+      stroke-width: 2.5;
+      stroke-dasharray: 13 7 3 7;
+    }
+
+    .path-together {
+      stroke: var(--rosegold);
+      stroke-width: 3;
+      stroke-dasharray: 8 8;
+    }
+
+    /* ---------- SCROLL REVEAL ANIMATION ---------- */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ---------- PLAYFUL HERO BUTTON WIGGLE ---------- */
+    @keyframes cheekyWiggle {
+      0%, 100% { transform: translate(-50%, -50%) rotate(0deg); }
+      25% { transform: translate(-50%, -50%) rotate(-6deg) scale(1.04); }
+      75% { transform: translate(-50%, -50%) rotate(6deg) scale(1.04); }
+    }
+
+    .btn-wiggle {
+      animation: cheekyWiggle 0.35s ease-in-out;
+    }
+
+    /* ---------- GLOWING GIFT BOX (GRAND FINALE) ---------- */
+    .gift-box {
+      position: relative;
+      width: 156px;
+      height: 168px;
+      margin: 0 auto;
+      background: transparent;
+      border: 0;
+      cursor: pointer;
+      filter: drop-shadow(0 12px 28px rgba(183, 110, 121, 0.55));
+      animation: giftFloat 2.6s ease-in-out infinite;
+    }
+
+    @keyframes giftFloat {
+      0%, 100% {
+        transform: translateY(0) scale(1);
+        filter: drop-shadow(0 12px 26px rgba(183, 110, 121, 0.5));
+      }
+      50% {
+        transform: translateY(-7px) scale(1.03);
+        filter: drop-shadow(0 18px 38px rgba(183, 110, 121, 0.85));
+      }
+    }
+
+    .gift-body {
+      position: absolute;
+      bottom: 0;
+      left: 12px;
+      right: 12px;
+      height: 102px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #7A2B3B 0%, #5A1E2B 100%);
+      box-shadow: inset 0 -6px 14px rgba(0, 0, 0, 0.22);
+    }
+
+    .gift-ribbon-v {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      top: 38px;
+      bottom: 0;
+      width: 24px;
+      background: linear-gradient(90deg, #E5BCAC 0%, #D9A79B 50%, #C78F82 100%);
+      z-index: 2;
+    }
+
+    .gift-lid {
+      position: absolute;
+      top: 34px;
+      left: 0;
+      right: 0;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #8B3446 0%, #682331 100%);
+      box-shadow: 0 6px 14px rgba(45, 35, 38, 0.25);
+      z-index: 3;
+      transition: transform 0.85s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.6s ease;
+    }
+
+    .gift-lid::before,
+    .gift-lid::after {
+      content: "";
+      position: absolute;
+      top: -26px;
+      width: 36px;
+      height: 30px;
+      border: 6px solid #D9A79B;
+      border-radius: 50% 50% 0 50%;
+    }
+
+    .gift-lid::before {
+      left: 50%;
+      margin-left: -38px;
+      transform: rotate(-10deg);
+    }
+
+    .gift-lid::after {
+      left: 50%;
+      margin-left: 2px;
+      border-radius: 50% 50% 50% 0;
+      transform: rotate(10deg);
+    }
+
+    .gift-box.is-open {
+      animation: none;
+      filter: drop-shadow(0 0 32px rgba(255, 255, 255, 0.95));
+    }
+
+    .gift-box.is-open .gift-lid {
+      transform: translateY(-72px) rotate(-18deg);
+    }
+
+    /* ---------- MODAL & BANNER POP ---------- */
+    @keyframes modalPop {
+      0% { opacity: 0; transform: scale(0.9) translateY(16px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .animate-modal-pop {
+      animation: modalPop 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* ---------- EASTER EGG ANIMATIONS ---------- */
+    @keyframes heartPop {
+      0% { opacity: 0; transform: translate(-50%, -50%) scale(0.2); }
+      35% { opacity: 1; transform: translate(-50%, -50%) scale(1.25); }
+      65% { opacity: 1; transform: translate(-50%, -50%) scale(0.95); }
+      100% { opacity: 0; transform: translate(-50%, -65%) scale(1.1); }
+    }
+
+    .polaroid-heart-pop {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      pointer-events: none;
+      z-index: 30;
+      animation: heartPop 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      filter: drop-shadow(0 6px 14px rgba(90, 30, 43, 0.4));
+    }
+
+    @keyframes floatHeartUp {
+      0% { transform: translateY(0) scale(0.6) rotate(0deg); opacity: 0; }
+      20% { opacity: 0.95; }
+      100% { transform: translateY(-75vh) scale(1.2) rotate(18deg); opacity: 0; }
+    }
+
+    .floating-egg-heart {
+      position: fixed;
+      bottom: -20px;
+      pointer-events: none;
+      z-index: 60;
+      animation: floatHeartUp 2.6s ease-out forwards;
+    }
+
+    /* Respect reduced motion preferences */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-rosegold/25 selection:text-burgundy">
+
+  <!-- =========================================================================
+       1. HERO / OPENING SCREEN
+       ========================================================================= -->
+  <header
+    id="hero"
+    class="relative min-h-[100dvh] flex flex-col items-center justify-center text-center px-5 pt-14 pb-24 overflow-hidden"
+  >
+    <!-- Soft radial glow behind hero content -->
+    <div
+      class="pointer-events-none absolute inset-0"
+      style="background: radial-gradient(circle at 50% 40%, rgba(255, 255, 255, 0.9) 0%, rgba(246, 228, 222, 0.35) 55%, transparent 80%);"
+    ></div>
+
+    <!-- Container for JS-generated floating sparkles -->
+    <div id="hero-sparkles" class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true"></div>
+
+    <div class="relative z-10 w-full max-w-2xl mx-auto">
+      <p class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/75 backdrop-blur-sm border border-rosegoldLight/60 text-xs uppercase tracking-[0.22em] text-burgundy font-medium shadow-sm mb-6">
+        <span>✦</span> A Little Birthday Surprise <span>✦</span>
+      </p>
+
+      <!-- Main Hero Heading (Easter Egg #1: Tap her name 5 times!) -->
+      <h1 class="font-serif italic font-semibold text-burgundy text-5xl sm:text-7xl md:text-8xl leading-[1.05] tracking-tight mb-5">
+        Happy Birthday,<br />
+        <span
+          id="hero-her-name"
+          class="her-name text-rosegold cursor-pointer select-none inline-block transition-transform active:scale-95"
+        >Disha</span>!
+      </h1>
+
+      <!-- Sweet Opening Subtitle (Customize below) -->
+      <p class="text-charcoal/80 text-base sm:text-lg max-w-md mx-auto leading-relaxed mb-6">
+        Every mile you walked led you here—and somehow, the best road of all led you straight to me.
+      </p>
+
+      <!-- Playfully Irritating Mini-Game Area -->
+      <div class="w-full max-w-md mx-auto">
+        <!-- Cheeky teasing message -->
+        <p id="playful-taunt" class="font-hand text-xl sm:text-2xl text-burgundy min-h-[2rem] mb-2 transition-opacity">
+          Ready to see your surprise?
+        </p>
+
+        <!-- 5 Progress Dots -->
+        <div id="dodge-dots" class="flex items-center justify-center gap-2 mb-3" aria-hidden="true">
+          <span class="w-2.5 h-2.5 rounded-full bg-rosegoldLight/50 transition-all duration-300"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-rosegoldLight/50 transition-all duration-300"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-rosegoldLight/50 transition-all duration-300"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-rosegoldLight/50 transition-all duration-300"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-rosegoldLight/50 transition-all duration-300"></span>
+        </div>
+
+        <!-- Bounded dodge zone so the button never flies off-screen -->
+        <div id="playful-zone" class="relative w-full h-44 sm:h-40 rounded-3xl">
+          <!-- Start the Journey Button (Dodges 5 times before unlocking!) -->
+          <button
+            id="start-journey-btn"
+            type="button"
+            style="left: 50%; top: 50%; transform: translate(-50%, -50%);"
+            class="group absolute whitespace-nowrap inline-flex items-center gap-2.5 bg-burgundy hover:bg-burgundyLight text-cream text-sm sm:text-base font-medium px-6 sm:px-8 py-3.5 sm:py-4 rounded-full shadow-lg shadow-burgundy/25 transition-all duration-300 ease-out focus:outline-none focus:ring-4 focus:ring-rosegold/40"
+          >
+            <span id="start-btn-label">Start the Journey</span>
+            <svg
+              class="w-4 h-4 transition-transform duration-300 group-hover:translate-y-0.5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Subtle scroll cue at bottom -->
+    <div class="absolute bottom-6 left-1/2 -translate-x-1/2 text-burgundy/50 text-xs tracking-widest uppercase">
+      Scroll when unlocked ↓
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       2. CHILDHOOD-TO-PRESENT WINDING DASHED-TRAIL TIMELINE
+       ========================================================================= -->
+  <main id="timeline" class="relative max-w-3xl mx-auto px-4 sm:px-6 pt-12 pb-16">
+    <!-- Section Intro -->
+    <div class="text-center mb-10 reveal">
+      <span class="text-xs uppercase tracking-[0.25em] text-rosegold font-semibold">Chapter One</span>
+      <h2 class="font-serif italic text-3xl sm:text-5xl text-burgundy font-semibold mt-2">
+        Before Our Paths Met
+      </h2>
+      <p class="text-sm sm:text-base text-charcoal/70 mt-2 max-w-md mx-auto">
+        The chapters that made you the extraordinary person I fell in love with.
+      </p>
+    </div>
+
+    <!--
+      =========================================================================
+      HOW TO CUSTOMIZE PHOTOS & CAPTIONS:
+      1. Place your photos in the same folder as index.html.
+      2. Replace each <img src="https://..."> with your filename, e.g. src="childhood1.jpg".
+      3. Edit the badge (age/date), <h3> title, and <p> caption.
+      =========================================================================
+    -->
+
+    <!-- Childhood Milestone 1 (Left) -->
+    <div class="flex justify-center sm:justify-start sm:pl-4 reveal">
+      <article class="polaroid w-[82%] max-w-[300px] sm:w-[46%] p-3 pb-5 -rotate-2 hover:rotate-0">
+        <div class="polaroid-tape"></div>
+        <span class="absolute -top-3 -right-2 z-20 px-3 py-1 rounded-full bg-burgundy text-cream text-xs font-medium shadow">
+          Age 0
+        </span>
+        <div class="aspect-square w-full overflow-hidden rounded-sm bg-blush">
+          <img
+            src="https://photos.google.com/u/1/photo/AF1QipPhgKhiwVAersW8vbmt7aIJjsPqp92aO6nFN6DP"
+            onerror="this.src='https://placehold.co/600x600/F6E4DE/5A1E2B?text=Baby+Photo'"
+            alt="Baby photo"
+            class="w-full h-full object-cover"
+          />
+        </div>
+        <h3 class="font-serif text-2xl font-semibold text-burgundy mt-3.5 leading-tight">
+          Where It All Began
+        </h3>
+        <p class="font-hand text-xl text-charcoal/90 mt-1 leading-snug">
+          The tiniest smile that would one day change my whole world.
+        </p>
+      </article>
+    </div>
+
+    <!-- Curved Dashed Trail Connector (Left -> Right) -->
+    <div class="trail-connector h-20 sm:h-28 reveal" data-path="26>74" data-mobile-path="50>50" data-style="childhood"></div>
+
+    <!-- Childhood Milestone 2 (Right) -->
+    <div class="flex justify-center sm:justify-end sm:pr-4 reveal">
+      <article class="polaroid w-[82%] max-w-[300px] sm:w-[46%] p-3 pb-5 rotate-2 hover:rotate-0">
+        <div class="polaroid-tape"></div>
+        <span class="absolute -top-3 -right-2 z-20 px-3 py-1 rounded-full bg-burgundy text-cream text-xs font-medium shadow">
+          Age 5
+        </span>
+        <div class="aspect-square w-full overflow-hidden rounded-sm bg-blush">
+          <img
+            src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=600&q=80"
+            onerror="this.src='https://placehold.co/600x600/F6E4DE/5A1E2B?text=First+Day+of+School'"
+            alt="First day of school"
+            class="w-full h-full object-cover"
+          />
+        </div>
+        <h3 class="font-serif text-2xl font-semibold text-burgundy mt-3.5 leading-tight">
+          First Day of School
+        </h3>
+        <p class="font-hand text-xl text-charcoal/90 mt-1 leading-snug">
+          Oversized backpack, curious eyes, and the bravest little heart.
+        </p>
+      </article>
+    </div>
+
+    <!-- Curved Dashed Trail Connector (Right -> Left) -->
+    <div class="trail-connector h-20 sm:h-28 reveal" data-path="74>26" data-mobile-path="50>50" data-style="childhood"></div>
+
+    <!-- Childhood Milestone 3 (Left) -->
+    <div class="flex justify-center sm:justify-start sm:pl-4 reveal">
+      <article class="polaroid w-[82%] max-w-[300px] sm:w-[46%] p-3 pb-5 -rotate-1 hover:rotate-0">
+        <div class="polaroid-tape"></div>
+        <span class="absolute -top-3 -right-2 z-20 px-3 py-1 rounded-full bg-burgundy text-cream text-xs font-medium shadow">
+          Age 10
+        </span>
+        <div class="aspect-square w-full overflow-hidden rounded-sm bg-blush">
+          <img
+            src="https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?auto=format&fit=crop&w=600&q=80"
+            onerror="this.src='https://placehold.co/600x600/F6E4DE/5A1E2B?text=Golden+Summers'"
+            alt="Childhood summers"
+            class="w-full h-full object-cover"
+          />
+        </div>
+        <h3 class="font-serif text-2xl font-semibold text-burgundy mt-3.5 leading-tight">
+          Endless Golden Summers
+        </h3>
+        <p class="font-hand text-xl text-charcoal/90 mt-1 leading-snug">
+          Ice cream afternoons, big laughs, and zero worries in sight.
+        </p>
+      </article>
+    </div>
+
+    <!-- Curved Dashed Trail Connector (Left -> Right) -->
+    <div class="trail-connector h-20 sm:h-28 reveal" data-path="26>74" data-mobile-path="50>50" data-style="childhood"></div>
+
+    <!-- Childhood Milestone 4 (Right) -->
+    <div class="flex justify-center sm:justify-end sm:pr-4 reveal">
+      <article class="polaroid w-[82%] max-w-[300px] sm:w-[46%] p-3 pb-5 rotate-2 hover:rotate-0">
+        <div class="polaroid-tape"></div>
+        <span class="absolute -top-3 -right-2 z-20 px-3 py-1 rounded-full bg-burgundy text-cream text-xs font-medium shadow">
+          Age 16
+        </span>
+        <div class="aspect-square w-full overflow-hidden rounded-sm bg-blush">
+          <img
+            src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=600&q=80"
+            onerror="this.src='https://placehold.co/600x600/F6E4DE/5A1E2B?text=Dreamer+Years'"
+            alt="Teenage memories"
+            class="w-full h-full object-cover"
+          />
+        </div>
+        <h3 class="font-serif text-2xl font-semibold text-burgundy mt-3.5 leading-tight">
+          The Dreamer Years
+        </h3>
+        <p class="font-hand text-xl text-charcoal/90 mt-1 leading-snug">
+          Late-night playlists, big dreams, and that unforgettable laugh.
+        </p>
+      </article>
+    </div>
+
+    <!-- Curved Dashed Trail Connector (Right -> Center) -->
+    <div class="trail-connector h-20 sm:h-28 reveal" data-path="74>50" data-mobile-path="50>50" data-style="childhood"></div>
+
+    <!-- Childhood Milestone 5 (Center - Graduation / Growing Up) -->
+    <div class="flex justify-center reveal">
+      <article class="polaroid w-[82%] max-w-[310px] sm:w-[50%] p-3 pb-5 -rotate-1 hover:rotate-0">
+        <div class="polaroid-tape"></div>
+        <span class="absolute -top-3 -right-2 z-20 px-3 py-1 rounded-full bg-burgundy text-cream text-xs font-medium shadow">
+          Age 21
+        </span>
+        <div class="aspect-square w-full overflow-hidden rounded-sm bg-blush">
+          <img
+            src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=600&q=80"
+            onerror="this.src='https://placehold.co/600x600/F6E4DE/5A1E2B?text=Graduation+Day'"
+            alt="Graduation day"
+            class="w-full h-full object-cover"
+          />
+        </div>
+        <h3 class="font-serif text-2xl font-semibold text-burgundy mt-3.5 leading-tight">
+          Ready for the World
+        </h3>
+        <p class="font-hand text-xl text-charcoal/90 mt-1 leading-snug">
+          Stepping into a brand new chapter—not knowing what was right around the corner.
+        </p>
+      </article>
+    </div>
+
+    <!-- =========================================================================
+         3. THE "PATHS CROSSING" BRANCH SECTION
+         ========================================================================= -->
+    <section id="paths-crossing" class="mt-4">
+      <!-- SPLIT CONNECTOR: One path branches into two parallel dashed trails -->
+      <div class="trail-connector h-24 sm:h-32 reveal" data-path="50>24,50>76" data-style="split"></div>
+
+      <!-- Branch Labels -->
+      <div class="grid grid-cols-2 gap-3 sm:gap-8 text-center mb-3 reveal">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-burgundy/10 text-burgundy text-[11px] sm:text-xs font-semibold tracking-widest uppercase">
+            Her Path
+          </span>
+        </div>
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-rosegold/15 text-rosegold text-[11px] sm:text-xs font-semibold tracking-widest uppercase">
+            My Path
+          </span>
+        </div>
+      </div>
+
+      <!-- Parallel Side-by-Side Cards (Her on the Left, Me on the Right) -->
+      <div class="grid grid-cols-2 gap-3 sm:gap-8 items-start reveal">
+        <!-- Her Card Right Before We Met -->
+        <article class="polaroid p-2 sm:p-3 pb-4 -rotate-2 hover:rotate-0">
+          <div class="polaroid-tape"></div>
+          <div class="aspect-square w-full overflow-hidden rounded-sm bg-blush">
+            <img
+              src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=500&q=80"
+              onerror="this.src='https://placehold.co/500x500/F6E4DE/5A1E2B?text=Her+Before+Us'"
+              alt="Her before we met"
+              class="w-full h-full object-cover"
+            />
+          </div>
+          <h3 class="font-serif text-lg sm:text-2xl font-semibold text-burgundy mt-2.5 leading-tight">
+            You, Before Us
+          </h3>
+          <p class="font-hand text-base sm:text-xl text-charcoal/85 mt-0.5 leading-snug">
+            Shining in your own orbit, right before everything changed.
+          </p>
+        </article>
+
+        <!-- My Card Right Before We Met -->
+        <article class="polaroid p-2 sm:p-3 pb-4 rotate-2 hover:rotate-0">
+          <div class="polaroid-tape"></div>
+          <div class="aspect-square w-full overflow-hidden rounded-sm bg-blush">
+            <img
+              src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=500&q=80"
+              onerror="this.src='https://placehold.co/500x500/F6E4DE/5A1E2B?text=Me+Before+Us'"
+              alt="Me before we met"
+              class="w-full h-full object-cover"
+            />
+          </div>
+          <h3 class="font-serif text-lg sm:text-2xl font-semibold text-burgundy mt-2.5 leading-tight">
+            Me, Before Us
+          </h3>
+          <p class="font-hand text-base sm:text-xl text-charcoal/85 mt-0.5 leading-snug">
+            Totally clueless I was about to meet my favorite person.
+          </p>
+        </article>
+      </div>
+
+      <!-- MERGE CONNECTOR: Both parallel dashed paths curve inward and merge into one -->
+      <div class="relative">
+        <div class="trail-connector h-28 sm:h-36 reveal" data-path="24>50,76>50" data-style="split"></div>
+        <!-- Glowing Heart Junction Badge (Easter Egg #3: Tap 3 times!) -->
+        <button
+          id="heart-junction-btn"
+          type="button"
+          aria-label="Our paths crossed heart"
+          class="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 z-20 w-12 h-12 rounded-full bg-burgundy text-cream flex items-center justify-center shadow-lg shadow-rosegold/40 ring-4 ring-cream transition-transform duration-200 active:scale-90 hover:scale-110 focus:outline-none focus:ring-4 focus:ring-rosegold/50"
+        >
+          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- SPECIAL CENTERPIECE MILESTONE: THE DAY OUR PATHS CROSSED -->
+      <div class="flex justify-center pt-9 reveal">
+        <article class="polaroid polaroid-highlight w-[90%] max-w-[380px] p-3.5 pb-6 text-center">
+          <span class="inline-block mb-3 px-3.5 py-1 rounded-full bg-burgundy text-cream text-xs uppercase tracking-[0.18em] font-medium">
+            <span class="date-we-met">[Date We Met]</span>
+          </span>
+          <div class="aspect-[4/3] w-full overflow-hidden rounded-sm bg-blush">
+            <img
+              src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=700&q=80"
+              onerror="this.src='https://placehold.co/700x525/F6E4DE/5A1E2B?text=The+Day+We+Met'"
+              alt="The day our paths crossed"
+              class="w-full h-full object-cover"
+            />
+          </div>
+          <h3 class="font-serif italic text-3xl sm:text-4xl font-semibold text-burgundy mt-4 leading-tight">
+            The Day Our Paths Crossed
+          </h3>
+          <p class="font-hand text-2xl text-charcoal/90 mt-1.5 leading-snug">
+            Two separate stories collided—and turned into my favorite chapter ever.
+          </p>
+        </article>
+      </div>
+
+      <!-- Shared Relationship Connector -->
+      <div class="trail-connector h-20 sm:h-28 reveal" data-path="50>26" data-mobile-path="50>50" data-style="together"></div>
+
+      <!-- Relationship Milestone 1 (Left) -->
+      <div class="flex justify-center sm:justify-start sm:pl-4 reveal">
+        <article class="polaroid w-[82%] max-w-[300px] sm:w-[46%] p-3 pb-5 -rotate-2 hover:rotate-0">
+          <div class="polaroid-tape"></div>
+          <span class="absolute -top-3 -right-2 z-20 px-3 py-1 rounded-full bg-rosegold text-cream text-xs font-medium shadow">
+            First Date
+          </span>
+          <div class="aspect-square w-full overflow-hidden rounded-sm bg-blush">
+            <img
+              src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=600&q=80"
+              onerror="this.src='https://placehold.co/600x600/F6E4DE/5A1E2B?text=First+Coffee+Date'"
+              alt="Our first coffee date"
+              class="w-full h-full object-cover"
+            />
+          </div>
+          <h3 class="font-serif text-2xl font-semibold text-burgundy mt-3.5 leading-tight">
+            Our First Coffee Date
+          </h3>
+          <p class="font-hand text-xl text-charcoal/90 mt-1 leading-snug">
+            The coffee went cold because I couldn't stop talking to you.
+          </p>
+        </article>
+      </div>
+
+      <!-- Shared Relationship Connector -->
+      <div class="trail-connector h-20 sm:h-28 reveal" data-path="26>74" data-mobile-path="50>50" data-style="together"></div>
+
+      <!-- Relationship Milestone 2 (Right) -->
+      <div class="flex justify-center sm:justify-end sm:pr-4 reveal">
+        <article class="polaroid w-[82%] max-w-[300px] sm:w-[46%] p-3 pb-5 rotate-2 hover:rotate-0">
+          <div class="polaroid-tape"></div>
+          <span class="absolute -top-3 -right-2 z-20 px-3 py-1 rounded-full bg-rosegold text-cream text-xs font-medium shadow">
+            First Trip
+          </span>
+          <div class="aspect-square w-full overflow-hidden rounded-sm bg-blush">
+            <img
+              src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80"
+              onerror="this.src='https://placehold.co/600x600/F6E4DE/5A1E2B?text=First+Adventure'"
+              alt="Our first adventure together"
+              class="w-full h-full object-cover"
+            />
+          </div>
+          <h3 class="font-serif text-2xl font-semibold text-burgundy mt-3.5 leading-tight">
+            Our First Adventure
+          </h3>
+          <p class="font-hand text-xl text-charcoal/90 mt-1 leading-snug">
+            Wrong turns, loud singing, and the best company I could ask for.
+          </p>
+        </article>
+      </div>
+
+      <!-- Shared Relationship Connector -->
+      <div class="trail-connector h-20 sm:h-28 reveal" data-path="74>26" data-mobile-path="50>50" data-style="together"></div>
+
+      <!-- Relationship Milestone 3 (Left) -->
+      <div class="flex justify-center sm:justify-start sm:pl-4 reveal">
+        <article class="polaroid w-[82%] max-w-[300px] sm:w-[46%] p-3 pb-5 -rotate-1 hover:rotate-0">
+          <div class="polaroid-tape"></div>
+          <span class="absolute -top-3 -right-2 z-20 px-3 py-1 rounded-full bg-rosegold text-cream text-xs font-medium shadow">
+            Core Memory
+          </span>
+          <div class="aspect-square w-full overflow-hidden rounded-sm bg-blush">
+            <img
+              src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=600&q=80"
+              onerror="this.src='https://placehold.co/600x600/F6E4DE/5A1E2B?text=The+Moment+I+Knew'"
+              alt="The moment I knew"
+              class="w-full h-full object-cover"
+            />
+          </div>
+          <h3 class="font-serif text-2xl font-semibold text-burgundy mt-3.5 leading-tight">
+            The Moment I Knew
+          </h3>
+          <p class="font-hand text-xl text-charcoal/90 mt-1 leading-snug">
+            Somewhere between your laugh and your hand fitting right into mine.
+          </p>
+        </article>
+      </div>
+
+      <!-- Shared Relationship Connector -->
+      <div class="trail-connector h-20 sm:h-28 reveal" data-path="26>50" data-mobile-path="50>50" data-style="together"></div>
+
+      <!-- Relationship Milestone 4 (Center - Present Day) -->
+      <div class="flex justify-center reveal">
+        <article class="polaroid w-[84%] max-w-[320px] sm:w-[52%] p-3 pb-5 rotate-1 hover:rotate-0">
+          <div class="polaroid-tape"></div>
+          <span class="absolute -top-3 -right-2 z-20 px-3 py-1 rounded-full bg-burgundy text-cream text-xs font-medium shadow">
+            Today ✨
+          </span>
+          <div class="aspect-square w-full overflow-hidden rounded-sm bg-blush">
+            <img
+              src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=600&q=80"
+              onerror="this.src='https://placehold.co/600x600/F6E4DE/5A1E2B?text=Us+Today'"
+              alt="Us today"
+              class="w-full h-full object-cover"
+            />
+          </div>
+          <h3 class="font-serif text-2xl font-semibold text-burgundy mt-3.5 leading-tight">
+            Right Here, Right Now
+          </h3>
+          <p class="font-hand text-xl text-charcoal/90 mt-1 leading-snug">
+            Celebrating another trip around the sun with the love of my life.
+          </p>
+        </article>
+      </div>
+
+      <!-- Final Connector Leading to the Grand Finale -->
+      <div class="trail-connector h-24 sm:h-28 reveal" data-path="50>50" data-style="together"></div>
+    </section>
+  </main>
+
+  <!-- =========================================================================
+       4. THE "BANGER" GRAND FINALE
+       ========================================================================= -->
+  <section id="finale" class="relative px-4 pt-6 pb-20 text-center">
+    <div class="max-w-xl mx-auto reveal">
+      <span class="text-xs uppercase tracking-[0.25em] text-rosegold font-semibold">The Grand Finale</span>
+      <h2 class="font-serif italic text-3xl sm:text-5xl text-burgundy font-semibold mt-2 mb-8">
+        One Last Thing...
+      </h2>
+
+      <!-- Interactive Glowing Gift Box -->
+      <div class="flex flex-col items-center">
+        <button
+          id="gift-box-btn"
+          type="button"
+          class="gift-box focus:outline-none focus:ring-4 focus:ring-rosegold/40 rounded-2xl"
+          aria-label="Open your final birthday surprise"
+        >
+          <span class="gift-body"></span>
+          <span class="gift-ribbon-v"></span>
+          <span class="gift-lid"></span>
+        </button>
+
+        <button
+          id="open-surprise-btn"
+          type="button"
+          class="mt-8 inline-flex items-center gap-2 bg-burgundy hover:bg-burgundyLight text-cream font-medium px-8 py-4 rounded-full shadow-xl shadow-burgundy/25 transition-all duration-300 hover:-translate-y-0.5 active:scale-95 focus:outline-none focus:ring-4 focus:ring-rosegold/40"
+        >
+          <span>Open Your Final Surprise</span>
+          <span aria-hidden="true">✨</span>
+        </button>
+      </div>
+
+      <!-- Celebratory Birthday Banner (Revealed after opening the surprise) -->
+      <div
+        id="finale-banner"
+        class="hidden mt-12 p-7 sm:p-10 rounded-3xl bg-white/85 backdrop-blur-md border border-rosegoldLight/70 shadow-2xl shadow-burgundy/15"
+      >
+        <p class="text-xs uppercase tracking-[0.25em] text-rosegold font-semibold mb-2">
+          Cheers to You
+        </p>
+        <h3 class="font-serif italic text-4xl sm:text-6xl font-semibold text-burgundy leading-tight">
+          Happy Birthday, <span class="her-name">Disha</span>!
+        </h3>
+        <p class="text-charcoal/80 text-base sm:text-lg mt-3 max-w-md mx-auto">
+          May this year bring you endless joy, soft mornings, wild adventures, and all the love you deserve.
+        </p>
+
+        <div class="mt-7 flex flex-col sm:flex-row items-center justify-center gap-3">
+          <button
+            id="replay-confetti-btn"
+            type="button"
+            class="w-full sm:w-auto bg-burgundy hover:bg-burgundyLight text-cream font-medium px-7 py-3.5 rounded-full shadow-lg shadow-burgundy/20 transition-all hover:-translate-y-0.5 active:scale-95"
+          >
+            Replay Confetti 🎉
+          </button>
+          <button
+            id="reopen-letter-btn"
+            type="button"
+            class="w-full sm:w-auto bg-transparent hover:bg-blush/60 text-burgundy border border-rosegold font-medium px-7 py-3.5 rounded-full transition-colors"
+          >
+            Read Love Letter Again 💌
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Subtle Footer (Easter Egg #4: Press & hold or tap 3 times!) -->
+  <footer id="secret-footer" class="py-10 px-4 text-center text-xs text-charcoal/55 tracking-wide select-none cursor-pointer">
+    <p>Made with all my love for <span class="her-name font-medium text-burgundy/80">Disha</span> <span class="text-rosegold">✦</span></p>
+    <p class="mt-1.5 text-[11px] text-rosegold/70 italic">Psst... there are 4 little secrets hidden on this page</p>
+  </footer>
+
+  <!-- =========================================================================
+       EASTER EGG UI: SECRET TRACKER PILL, TOAST & VIP COUPON MODAL
+       ========================================================================= -->
+  <!-- Floating Secret Tracker (Appears automatically after finding the 1st Easter egg) -->
+  <div
+    id="egg-counter"
+    class="hidden fixed top-4 right-4 z-40 items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/90 backdrop-blur-md border border-rosegoldLight/80 shadow-md text-xs font-medium text-burgundy"
+  >
+    <span aria-hidden="true">✨</span>
+    <span id="egg-counter-text">Secrets: 0/4</span>
+  </div>
+
+  <!-- Non-intrusive Mobile Toast Notification -->
+  <div
+    id="egg-toast"
+    role="status"
+    aria-live="polite"
+    class="pointer-events-none fixed bottom-5 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-sm px-4 py-3 rounded-2xl bg-burgundy text-cream text-sm text-center shadow-xl border border-rosegoldLight/40 opacity-0 translate-y-4 transition-all duration-300"
+  ></div>
+
+  <!-- Secret VIP Birthday Coupon Modal (Easter Egg #4) -->
+  <div
+    id="secret-coupon-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="coupon-heading"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-charcoal/65 backdrop-blur-sm"
+  >
+    <div class="animate-modal-pop relative w-full max-w-md rounded-3xl bg-cream border-2 border-dashed border-rosegold p-7 text-center shadow-2xl">
+      <span class="inline-block px-3.5 py-1 rounded-full bg-blush text-burgundy text-[11px] uppercase tracking-[0.2em] font-semibold mb-3">
+        Secret Unlocked 🎟️
+      </span>
+      <h3 id="coupon-heading" class="font-serif italic text-3xl text-burgundy font-semibold mb-2">
+        VIP Birthday Wish Pass
+      </h3>
+      <p class="text-sm text-charcoal/80 leading-relaxed mb-5">
+        You found the hidden pass! Redeem this anytime for <strong>one surprise date night, late-night dessert run, or whatever your heart desires</strong>—no questions asked.
+      </p>
+      <div class="py-3 px-4 rounded-xl bg-white border border-rosegoldLight/60 font-hand text-2xl text-burgundy mb-6">
+        Valid Forever • Exclusively for <span class="her-name">Disha</span>
+      </div>
+      <button
+        id="close-coupon-btn"
+        type="button"
+        class="w-full bg-burgundy hover:bg-burgundyLight text-cream font-medium py-3.5 rounded-full shadow-lg transition-colors"
+      >
+        Claim My Pass ✨
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       HEARTFELT LOVE LETTER MODAL
+       ========================================================================= -->
+  <div
+    id="love-letter-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="letter-heading"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-charcoal/65 backdrop-blur-sm"
+  >
+    <div class="animate-modal-pop relative w-full max-w-lg max-h-[88dvh] overflow-y-auto rounded-3xl bg-cream border border-rosegoldLight p-7 sm:p-10 shadow-2xl">
+      <!-- Close X Button -->
+      <button
+        id="close-letter-x"
+        type="button"
+        aria-label="Close love letter"
+        class="absolute top-4 right-4 w-9 h-9 rounded-full flex items-center justify-center text-burgundy/70 hover:bg-blush hover:text-burgundy transition-colors"
+      >
+        ✕
+      </button>
+
+      <p class="text-xs uppercase tracking-[0.22em] text-rosegold font-semibold mb-2">
+        A Note For You
+      </p>
+      <h3 id="letter-heading" class="font-serif italic text-3xl sm:text-4xl text-burgundy font-semibold mb-5">
+        My Dearest <span class="her-name">Disha</span>,
+      </h3>
+
+      <!-- Customize your love letter paragraphs below -->
+      <div class="space-y-4 font-serif italic text-xl sm:text-[1.35rem] leading-relaxed text-charcoal/90">
+        <p>
+          Happy Birthday! Putting this little timeline together reminded me just how lucky I am that all the tiny, winding steps of our lives somehow led us to the exact same place.
+        </p>
+        <p>
+          You turn ordinary afternoons into my favorite memories. Your kindness makes everyone around you feel at home, your laugh is still my favorite sound in the world, and loving you is the easiest thing I have ever done.
+        </p>
+        <p>
+          Thank you for being so unapologetically you. I cannot wait to see where the next stretch of our trail takes us—as long as we keep walking it hand in hand.
+        </p>
+      </div>
+
+      <p class="mt-6 text-right font-serif italic text-2xl text-burgundy font-semibold">
+        Forever yours,<br />
+        <span class="your-name">Peep</span>
+      </p>
+
+      <button
+        id="close-letter-btn"
+        type="button"
+        class="mt-7 w-full bg-burgundy hover:bg-burgundyLight text-cream font-medium py-3.5 rounded-full shadow-lg shadow-burgundy/20 transition-colors"
+      >
+        Close &amp; Celebrate 🎉
+      </button>
+    </div>
+  </div>
+
+  <!-- Canvas Confetti CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+  <script>
+    /* =========================================================================
+       QUICK PERSONALIZATION CONFIG
+       Update these 3 values to automatically personalize the entire page!
+       ========================================================================= */
+    const BIRTHDAY_CONFIG = {
+      herName: 'Disha',
+      yourName: 'Peep',
+      dateWeMet: '[Date We Met]', // e.g., 'October 14, 2022'
+    };
+
+    /**
+     * Injects personalized names and dates into all matching spans.
+     */
+    function applyPersonalization() {
+      document.querySelectorAll('.her-name').forEach((el) => {
+        el.textContent = BIRTHDAY_CONFIG.herName;
+      });
+      document.querySelectorAll('.your-name').forEach((el) => {
+        el.textContent = BIRTHDAY_CONFIG.yourName;
+      });
+      document.querySelectorAll('.date-we-met').forEach((el) => {
+        el.textContent = BIRTHDAY_CONFIG.dateWeMet;
+      });
+      document.title = `Happy Birthday, ${BIRTHDAY_CONFIG.herName}!`;
+    }
+
+    /**
+     * Generates subtle floating rose-gold sparkle particles in the Hero section.
+     */
+    function createHeroSparkles() {
+      const container = document.getElementById('hero-sparkles');
+      if (!container) return;
+
+      const particleCount = window.innerWidth < 640 ? 22 : 36;
+      for (let i = 0; i < particleCount; i++) {
+        const dot = document.createElement('span');
+        const size = 4 + Math.random() * 8;
+        dot.className = 'sparkle';
+        dot.style.left = `${Math.random() * 100}%`;
+        dot.style.width = `${size}px`;
+        dot.style.height = `${size}px`;
+        dot.style.animationDuration = `${7 + Math.random() * 9}s`;
+        dot.style.animationDelay = `${-Math.random() * 14}s`;
+        container.appendChild(dot);
+      }
+    }
+
+    /**
+     * Draws smooth curved SVG dashed connectors between Polaroid cards.
+     * Supports desktop zigzag curves, mobile centered curves, and split/merge paths.
+     */
+    function renderDashedConnectors() {
+      const isMobile = window.innerWidth < 640;
+
+      document.querySelectorAll('.trail-connector').forEach((el) => {
+        const rawPath = (isMobile && el.dataset.mobilePath) ? el.dataset.mobilePath : el.dataset.path;
+        if (!rawPath) return;
+
+        const styleType = el.dataset.style || 'childhood';
+        const segments = rawPath.split(',');
+
+        const svgPaths = segments
+          .map((seg, idx) => {
+            const [startX, endX] = seg.split('>').map(Number);
+            let pathClass = 'path-childhood';
+
+            if (styleType === 'split') {
+              pathClass = idx === 0 ? 'path-her' : 'path-him';
+            } else if (styleType === 'together') {
+              pathClass = 'path-together';
+            }
+
+            // Smooth cubic Bezier curve from (startX, 0) to (endX, 100)
+            return `<path class="${pathClass}" d="M ${startX} 0 C ${startX} 55, ${endX} 45, ${endX} 100" />`;
+          })
+          .join('');
+
+        el.innerHTML = `<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${svgPaths}</svg>`;
+      });
+    }
+
+    /**
+     * Reveals cards and dashed connectors smoothly as the user scrolls.
+     */
+    function initScrollReveal() {
+      const elements = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        elements.forEach((el) => el.classList.add('is-visible'));
+        return;
+      }
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.14 }
+      );
+
+      elements.forEach((el) => observer.observe(el));
+    }
+
+    /**
+     * Launches a multi-wave rose-gold & burgundy confetti celebration.
+     */
+    function launchConfettiCelebration() {
+      if (typeof confetti !== 'function') return;
+
+      const palette = ['#B76E79', '#D9A79B', '#5A1E2B', '#F6E4DE', '#FFFFFF', '#E8C4A0'];
+
+      // Big center burst
+      confetti({
+        particleCount: 130,
+        spread: 95,
+        startVelocity: 45,
+        origin: { y: 0.6 },
+        colors: palette,
+      });
+
+      // Side cannons for 2 seconds
+      const endTime = Date.now() + 2000;
+      (function frame() {
+        confetti({
+          particleCount: 4,
+          angle: 60,
+          spread: 58,
+          origin: { x: 0, y: 0.72 },
+          colors: palette,
+        });
+        confetti({
+          particleCount: 4,
+          angle: 120,
+          spread: 58,
+          origin: { x: 1, y: 0.72 },
+          colors: palette,
+        });
+        if (Date.now() < endTime) {
+          requestAnimationFrame(frame);
+        }
+      })();
+    }
+
+    /**
+     * Wires up the Hero runaway button mini-game and Grand Finale modal/confetti.
+     */
+    function initInteractions() {
+      const startBtn = document.getElementById('start-journey-btn');
+      const startBtnLabel = document.getElementById('start-btn-label');
+      const playfulZone = document.getElementById('playful-zone');
+      const tauntEl = document.getElementById('playful-taunt');
+      const dodgeDots = document.querySelectorAll('#dodge-dots span');
+
+      const MAX_DODGES = 5;
+      let dodgeCount = 0;
+      let isUnlocked = false;
+      let lastDodgeTime = 0;
+
+      const cheekyLabels = [
+        'Nope, try again! 😜',
+        'Too slow! 💨',
+        'Missed me! 🏃‍♀️',
+        'Almost had it! 🤭',
+        'One last try... 👀',
+      ];
+
+      const cheekyTaunts = [
+        'Hehe, did you really think it would be that easy?',
+        'Birthday girls have to work a *little* bit for it 😉',
+        'Still too slow! Catch me if you can!',
+        'Okay okay, you are getting warmer...',
+        'Fine, I surrender! Tap me to start 💕',
+      ];
+
+      function triggerDodge(e) {
+        if (isUnlocked) return;
+        const now = Date.now();
+        if (now - lastDodgeTime < 220) return; // Prevent double firing on touch + mouse
+        lastDodgeTime = now;
+
+        if (e) e.preventDefault();
+
+        dodgeCount++;
+
+        // Fill progress dot
+        if (dodgeDots[dodgeCount - 1]) {
+          dodgeDots[dodgeCount - 1].classList.remove('bg-rosegoldLight/50');
+          dodgeDots[dodgeCount - 1].classList.add('bg-burgundy', 'scale-125');
+        }
+
+        // Update cheeky taunt
+        if (tauntEl) {
+          tauntEl.textContent = cheekyTaunts[Math.min(dodgeCount - 1, cheekyTaunts.length - 1)];
+        }
+
+        // Check if unlocked on final attempt
+        if (dodgeCount >= MAX_DODGES) {
+          isUnlocked = true;
+          startBtn.style.left = '50%';
+          startBtn.style.top = '50%';
+          startBtnLabel.textContent = 'Okay, Start the Journey 💕';
+          startBtn.classList.add('ring-4', 'ring-rosegold/50');
+
+          if (navigator.vibrate) navigator.vibrate([30, 40, 30]);
+
+          if (typeof confetti === 'function') {
+            confetti({
+              particleCount: 45,
+              spread: 65,
+              origin: { y: 0.62 },
+              colors: ['#B76E79', '#D9A79B', '#5A1E2B', '#FFFFFF'],
+            });
+          }
+          return;
+        }
+
+        // Update button text & trigger wiggle
+        startBtnLabel.textContent = cheekyLabels[dodgeCount - 1] || 'Catch me! 😜';
+        startBtn.classList.remove('btn-wiggle');
+        void startBtn.offsetWidth; // Reflow to restart animation
+        startBtn.classList.add('btn-wiggle');
+
+        // Pick a new random spot inside the bounded playground that is far enough from current spot
+        const zoneRect = playfulZone.getBoundingClientRect();
+        const btnRect = startBtn.getBoundingClientRect();
+
+        // Keep safe padding on narrow mobile screens so button never clips edges
+        const halfBtnW = btnRect.width / 2 + 10;
+        const halfBtnH = btnRect.height / 2 + 10;
+        const minX = Math.min(halfBtnW, zoneRect.width / 2);
+        const maxX = Math.max(zoneRect.width - halfBtnW, zoneRect.width / 2);
+        const minY = Math.min(halfBtnH, zoneRect.height / 2);
+        const maxY = Math.max(zoneRect.height - halfBtnH, zoneRect.height / 2);
+
+        const currentLeftPct = parseFloat(startBtn.style.left) || 50;
+        const currentTopPct = parseFloat(startBtn.style.top) || 50;
+
+        let nextLeftPx = zoneRect.width / 2;
+        let nextTopPx = zoneRect.height / 2;
+
+        // Try up to 8 times to ensure it actually jumps noticeably away
+        for (let attempt = 0; attempt < 8; attempt++) {
+          const candidateX = minX + Math.random() * (maxX - minX);
+          const candidateY = minY + Math.random() * (maxY - minY);
+          const dist = Math.hypot(
+            candidateX - (currentLeftPct / 100) * zoneRect.width,
+            candidateY - (currentTopPct / 100) * zoneRect.height
+          );
+          nextLeftPx = candidateX;
+          nextTopPx = candidateY;
+          if (dist > 60) break;
+        }
+
+        // Subtle mobile haptic buzz when the button dodges (Android supported)
+        if (navigator.vibrate) navigator.vibrate(20);
+
+        startBtn.style.left = `${(nextLeftPx / zoneRect.width) * 100}%`;
+        startBtn.style.top = `${(nextTopPx / zoneRect.height) * 100}%`;
+      }
+
+      // Desktop hover dodge
+      startBtn?.addEventListener('mouseenter', (e) => {
+        if (!isUnlocked && window.matchMedia('(hover: hover)').matches) {
+          triggerDodge(e);
+        }
+      });
+
+      // Mobile tap / click handler
+      startBtn?.addEventListener('click', (e) => {
+        if (!isUnlocked) {
+          triggerDodge(e);
+        } else {
+          document.getElementById('timeline')?.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+
+      // ---------- GRAND FINALE GIFT BOX & MODAL ----------
+      const giftBoxBtn = document.getElementById('gift-box-btn');
+      const openSurpriseBtn = document.getElementById('open-surprise-btn');
+      const finaleBanner = document.getElementById('finale-banner');
+      const modal = document.getElementById('love-letter-modal');
+      const closeLetterBtn = document.getElementById('close-letter-btn');
+      const closeLetterX = document.getElementById('close-letter-x');
+      const replayBtn = document.getElementById('replay-confetti-btn');
+      const reopenLetterBtn = document.getElementById('reopen-letter-btn');
+
+      let surpriseOpened = false;
+
+      const showModal = () => {
+        modal?.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      };
+
+      const hideModal = () => {
+        modal?.classList.add('hidden');
+        document.body.style.overflow = '';
+        finaleBanner?.classList.remove('hidden');
+        finaleBanner?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      };
+
+      const triggerFinale = () => {
+        if (surpriseOpened) {
+          showModal();
+          return;
+        }
+        surpriseOpened = true;
+        giftBoxBtn?.classList.add('is-open');
+        if (openSurpriseBtn) {
+          openSurpriseBtn.textContent = 'Surprise Unlocked ✨';
+        }
+        if (navigator.vibrate) navigator.vibrate([40, 60, 40]);
+        launchConfettiCelebration();
+        setTimeout(showModal, 1100);
+      };
+
+      giftBoxBtn?.addEventListener('click', triggerFinale);
+      openSurpriseBtn?.addEventListener('click', triggerFinale);
+      closeLetterBtn?.addEventListener('click', hideModal);
+      closeLetterX?.addEventListener('click', hideModal);
+      modal?.addEventListener('click', (e) => {
+        if (e.target === modal) hideModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) {
+          hideModal();
+        }
+      });
+
+      replayBtn?.addEventListener('click', launchConfettiCelebration);
+      reopenLetterBtn?.addEventListener('click', showModal);
+    }
+
+    /**
+     * =========================================================================
+     * MOBILE-FRIENDLY EASTER EGGS (4 Hidden Surprises)
+     * 1. Tap her name in the Hero 5 times -> Floating heart shower
+     * 2. Double-tap any Polaroid photo -> Instagram-style heart burst & stamp
+     * 3. Tap the glowing Heart Junction 3 times -> Secret confession toast
+     * 4. Long-press (or triple-tap) the footer -> Secret VIP Birthday Wish Pass
+     * =========================================================================
+     */
+    function initEasterEggs() {
+      const discoveredEggs = new Set();
+      const totalEggs = 4;
+      const toastEl = document.getElementById('egg-toast');
+      const counterEl = document.getElementById('egg-counter');
+      const counterText = document.getElementById('egg-counter-text');
+      let toastTimer;
+
+      function showToast(message) {
+        if (!toastEl) return;
+        toastEl.textContent = message;
+        toastEl.classList.remove('opacity-0', 'translate-y-4');
+        toastEl.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove('opacity-100', 'translate-y-0');
+          toastEl.classList.add('opacity-0', 'translate-y-4');
+        }, 3600);
+      }
+
+      function spawnHeartShower(count = 14) {
+        const hearts = ['💖', '💕', '✨', '🌹', '💗'];
+        for (let i = 0; i < count; i++) {
+          const h = document.createElement('span');
+          h.className = 'floating-egg-heart text-2xl';
+          h.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+          h.style.left = `${8 + Math.random() * 84}%`;
+          h.style.animationDelay = `${Math.random() * 0.6}s`;
+          document.body.appendChild(h);
+          setTimeout(() => h.remove(), 3200);
+        }
+      }
+
+      function markEggFound(eggId, message) {
+        const isNew = !discoveredEggs.has(eggId);
+        discoveredEggs.add(eggId);
+
+        if (navigator.vibrate) navigator.vibrate([25, 40, 25]);
+
+        if (counterEl && counterText) {
+          counterEl.classList.remove('hidden');
+          counterEl.classList.add('inline-flex');
+          counterText.textContent = `Secrets: ${discoveredEggs.size}/${totalEggs}`;
+        }
+
+        if (isNew && discoveredEggs.size === totalEggs) {
+          showToast('🏆 You found ALL 4 secrets! Official Birthday Detective 💕');
+          launchConfettiCelebration();
+        } else {
+          showToast(message);
+        }
+      }
+
+      // --- EASTER EGG #1: Tap her name in the Hero 5 times ---
+      const heroNameEl = document.getElementById('hero-her-name');
+      let nameTapCount = 0;
+      let nameTapReset;
+      heroNameEl?.addEventListener('click', () => {
+        nameTapCount++;
+        clearTimeout(nameTapReset);
+        nameTapReset = setTimeout(() => { nameTapCount = 0; }, 1600);
+
+        if (nameTapCount === 5) {
+          nameTapCount = 0;
+          spawnHeartShower(16);
+          markEggFound('hero-name', 'Secret #1: Still my favorite name to say out loud 💕');
+        }
+      });
+
+      // --- EASTER EGG #2: Double-tap any Polaroid photo to "like" it ---
+      document.querySelectorAll('.polaroid').forEach((card) => {
+        const photoBox = card.querySelector('.aspect-square, .aspect-\\[4\\/3\\]');
+        if (!photoBox) return;
+        photoBox.classList.add('relative', 'cursor-pointer', 'select-none');
+
+        let lastTap = 0;
+        const handlePhotoLike = () => {
+          const burst = document.createElement('div');
+          burst.className = 'polaroid-heart-pop text-5xl';
+          burst.textContent = '💖';
+          photoBox.appendChild(burst);
+          setTimeout(() => burst.remove(), 950);
+
+          if (!photoBox.querySelector('.liked-stamp')) {
+            const stamp = document.createElement('span');
+            stamp.className = 'liked-stamp absolute bottom-2 right-2 bg-white/90 text-burgundy text-xs font-medium px-2 py-0.5 rounded-full shadow-sm';
+            stamp.textContent = '❤️';
+            photoBox.appendChild(stamp);
+          }
+
+          markEggFound('polaroid-like', 'Secret #2: Double-tapped! This memory is a favorite too 📸❤️');
+        };
+
+        photoBox.addEventListener('click', () => {
+          const now = Date.now();
+          if (now - lastTap < 340) {
+            handlePhotoLike();
+            lastTap = 0;
+          } else {
+            lastTap = now;
+          }
+        });
+      });
+
+      // --- EASTER EGG #3: Tap the glowing Heart Junction 3 times ---
+      const heartBtn = document.getElementById('heart-junction-btn');
+      let heartTapCount = 0;
+      let heartTapReset;
+      heartBtn?.addEventListener('click', () => {
+        heartTapCount++;
+        clearTimeout(heartTapReset);
+        heartTapReset = setTimeout(() => { heartTapCount = 0; }, 1400);
+
+        if (heartTapCount >= 3) {
+          heartTapCount = 0;
+          if (typeof confetti === 'function') {
+            confetti({
+              particleCount: 40,
+              spread: 60,
+              origin: { y: 0.55 },
+              colors: ['#B76E79', '#5A1E2B', '#F6E4DE', '#FFFFFF'],
+            });
+          }
+          markEggFound('heart-junction', 'Secret #3: Fun fact—my heart was racing 100mph the day we met 🙈');
+        }
+      });
+
+      // --- EASTER EGG #4: Press & hold (0.7s) OR triple-tap the Footer ---
+      const secretFooter = document.getElementById('secret-footer');
+      const couponModal = document.getElementById('secret-coupon-modal');
+      const closeCouponBtn = document.getElementById('close-coupon-btn');
+      let holdTimer;
+      let footerTaps = 0;
+      let footerTapReset;
+
+      const openSecretCoupon = () => {
+        couponModal?.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        markEggFound('vip-coupon', 'Secret #4: You unlocked the VIP Birthday Wish Pass! 🎟️');
+      };
+
+      const startHold = () => {
+        clearTimeout(holdTimer);
+        holdTimer = setTimeout(openSecretCoupon, 700);
+      };
+      const cancelHold = () => clearTimeout(holdTimer);
+
+      secretFooter?.addEventListener('touchstart', startHold, { passive: true });
+      secretFooter?.addEventListener('touchend', cancelHold);
+      secretFooter?.addEventListener('touchmove', cancelHold);
+      secretFooter?.addEventListener('mousedown', startHold);
+      secretFooter?.addEventListener('mouseup', cancelHold);
+      secretFooter?.addEventListener('mouseleave', cancelHold);
+
+      secretFooter?.addEventListener('click', () => {
+        footerTaps++;
+        clearTimeout(footerTapReset);
+        footerTapReset = setTimeout(() => { footerTaps = 0; }, 1200);
+        if (footerTaps >= 3) {
+          footerTaps = 0;
+          openSecretCoupon();
+        }
+      });
+
+      const closeCoupon = () => {
+        couponModal?.classList.add('hidden');
+        document.body.style.overflow = '';
+        if (typeof confetti === 'function') {
+          confetti({ particleCount: 55, spread: 70, origin: { y: 0.65 }, colors: ['#B76E79', '#D9A79B', '#5A1E2B'] });
+        }
+      };
+
+      closeCouponBtn?.addEventListener('click', closeCoupon);
+      couponModal?.addEventListener('click', (e) => {
+        if (e.target === couponModal) closeCoupon();
+      });
+    }
+
+    // Boot everything once the DOM is ready
+    window.addEventListener('DOMContentLoaded', () => {
+      applyPersonalization();
+      createHeroSparkles();
+      renderDashedConnectors();
+      initScrollReveal();
+      initInteractions();
+      initEasterEggs();
+
+      // Re-adjust dashed SVG curves if viewport switches between mobile and desktop
+      let resizeTimer;
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(renderDashedConnectors, 150);
+      });
+    });
+  </script>
+</body>
+</html>
