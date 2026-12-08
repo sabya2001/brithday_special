@@ -277,6 +277,12 @@
       transform: translateY(-72px) rotate(-18deg);
     }
 
+    /* ---------- PREMIUM VIP BIRTHDAY WISH PASS ---------- */
+    .vip-pass-shell { background: linear-gradient(145deg, #7A2B3B, #3B1720 65%, #9B5A54); border: 1px solid rgba(232,196,160,.8); }
+    .vip-pass-card { background: radial-gradient(circle at top, #fffaf5, #F6E4DE 75%); border: 1px solid #D9A79B; }
+    .vip-ticket { background: linear-gradient(135deg, #FBE8C8, #E7BC7D 48%, #F8E5C5); border: 2px solid #B87945; box-shadow: inset 0 0 0 5px rgba(255,255,255,.25), 0 8px 22px rgba(90,30,43,.12); }
+    .vip-pass-details { background: linear-gradient(135deg, #F3D6CF, #F8E6DF); border: 1px solid rgba(183,110,121,.25); }
+
     /* ---------- MODAL & BANNER POP ---------- */
     @keyframes modalPop {
       0% { opacity: 0; transform: scale(0.9) translateY(16px); }
@@ -882,34 +888,33 @@
     class="pointer-events-none fixed bottom-5 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-sm px-4 py-3 rounded-2xl bg-burgundy text-cream text-sm text-center shadow-xl border border-rosegoldLight/40 opacity-0 translate-y-4 transition-all duration-300"
   ></div>
 
-  <!-- Secret VIP Birthday Coupon Modal (Easter Egg #4) -->
+  <!-- Premium VIP Birthday Wish Pass Modal (Easter Egg #4) -->
   <div
     id="secret-coupon-modal"
     role="dialog"
     aria-modal="true"
     aria-labelledby="coupon-heading"
-    class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-charcoal/65 backdrop-blur-sm"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-charcoal/75 backdrop-blur-md"
   >
-    <div class="animate-modal-pop relative w-full max-w-md rounded-3xl bg-cream border-2 border-dashed border-rosegold p-7 text-center shadow-2xl">
-      <span class="inline-block px-3.5 py-1 rounded-full bg-blush text-burgundy text-[11px] uppercase tracking-[0.2em] font-semibold mb-3">
-        Secret Unlocked 🎟️
-      </span>
-      <h3 id="coupon-heading" class="font-serif italic text-3xl text-burgundy font-semibold mb-2">
-        VIP Birthday Wish Pass
-      </h3>
-      <p class="text-sm text-charcoal/80 leading-relaxed mb-5">
-        You found the hidden pass! Redeem this anytime for <strong>one surprise date night, late-night dessert run, or whatever your heart desires</strong>—no questions asked.
-      </p>
-      <div class="py-3 px-4 rounded-xl bg-white border border-rosegoldLight/60 font-hand text-2xl text-burgundy mb-6">
-        Valid Forever • Exclusively for <span class="her-name">Disha</span>
+    <div class="animate-modal-pop vip-pass-shell relative w-full max-w-xl max-h-[92dvh] overflow-y-auto rounded-[2rem] p-3 sm:p-5 text-center shadow-2xl">
+      <button id="close-coupon-x" type="button" aria-label="Close VIP pass" class="absolute top-4 right-4 z-20 w-9 h-9 rounded-full bg-burgundy/90 text-cream text-xl hover:scale-105 transition-transform">×</button>
+      <div class="vip-pass-card rounded-[1.6rem] p-5 sm:p-8">
+        <div class="vip-ticket relative rounded-2xl p-4 sm:p-6 mb-5">
+          <div class="text-2xl mb-1" aria-hidden="true">♛</div>
+          <p class="text-[10px] sm:text-xs uppercase tracking-[0.28em] font-semibold text-burgundy/80">A special privilege, just for you</p>
+          <h3 id="coupon-heading" class="font-serif italic text-4xl sm:text-5xl text-burgundy font-semibold leading-tight mt-2">VIP<br class="sm:hidden"/> Birthday Wish Pass</h3>
+          <div class="mt-3 text-burgundy/70 text-sm tracking-[0.2em]">✦ ───── ♥ ───── ✦</div>
+        </div>
+        <p class="font-serif text-2xl sm:text-3xl text-burgundy font-semibold leading-snug mb-3">Your VIP Birthday Wish Pass is here!</p>
+        <p class="text-sm sm:text-base text-charcoal/85 leading-relaxed mb-5">You can now demand <strong>one wish</strong> from me—with one birthday rule: <strong>no refusing your wish!</strong> 😉</p>
+        <div class="vip-pass-details grid grid-cols-2 gap-3 rounded-2xl p-4 sm:p-5 text-left mb-5">
+          <div class="flex items-center gap-3"><span class="text-3xl" aria-hidden="true">🎁</span><div><p class="text-xs uppercase tracking-wider text-burgundy/70">Valid for</p><p class="font-semibold text-burgundy">1 Wish · Anytime</p></div></div>
+          <div class="border-l border-rosegold/50 pl-3 sm:pl-5"><p class="font-hand text-xl text-burgundy">Issued by:</p><p class="font-serif italic font-semibold text-burgundy"><span class="your-name">Peep</span>, your personal boyfriend ♥</p></div>
+        </div>
+        <button id="close-coupon-btn" type="button" class="w-full max-w-xs bg-burgundy hover:bg-burgundyLight text-cream font-medium py-3.5 rounded-full shadow-lg transition-all hover:-translate-y-0.5 focus:outline-none focus:ring-4 focus:ring-rosegold/40">Claim My Wish ♥</button>
+        <p id="vip-claim-message" class="hidden mt-4 font-hand text-2xl text-burgundy" role="status">Wish accepted, birthday princess! 💕 I’m officially on duty.</p>
+        <p class="text-[10px] uppercase tracking-[0.18em] text-burgundy/55 mt-5">A little birthday magic · Exclusively for <span class="her-name">Disha</span></p>
       </div>
-      <button
-        id="close-coupon-btn"
-        type="button"
-        class="w-full bg-burgundy hover:bg-burgundyLight text-cream font-medium py-3.5 rounded-full shadow-lg transition-colors"
-      >
-        Claim My Pass ✨
-      </button>
     </div>
   </div>
 
@@ -1448,6 +1453,9 @@
       const secretFooter = document.getElementById('secret-footer');
       const couponModal = document.getElementById('secret-coupon-modal');
       const closeCouponBtn = document.getElementById('close-coupon-btn');
+      const closeCouponX = document.getElementById('close-coupon-x');
+      const vipClaimMessage = document.getElementById('vip-claim-message');
+      let vipPassClaimed = false;
       let holdTimer;
       let footerTaps = 0;
       let footerTapReset;
@@ -1484,12 +1492,18 @@
       const closeCoupon = () => {
         couponModal?.classList.add('hidden');
         document.body.style.overflow = '';
-        if (typeof confetti === 'function') {
-          confetti({ particleCount: 55, spread: 70, origin: { y: 0.65 }, colors: ['#B76E79', '#D9A79B', '#5A1E2B'] });
-        }
       };
 
-      closeCouponBtn?.addEventListener('click', closeCoupon);
+      // First press claims the wish and reveals a playful confirmation; X/outside closes.
+      closeCouponBtn?.addEventListener('click', () => {
+        if (!vipPassClaimed) {
+          vipPassClaimed = true;
+          if (vipClaimMessage) vipClaimMessage.classList.remove('hidden');
+          closeCouponBtn.textContent = 'Wish Claimed 💖';
+          if (typeof confetti === 'function') confetti({ particleCount: 65, spread: 75, origin: { y: 0.65 }, colors: ['#B76E79', '#D9A79B', '#5A1E2B', '#E8C4A0'] });
+        } else closeCoupon();
+      });
+      closeCouponX?.addEventListener('click', closeCoupon);
       couponModal?.addEventListener('click', (e) => {
         if (e.target === couponModal) closeCoupon();
       });
